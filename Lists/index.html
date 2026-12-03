@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lists</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lists">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F3F7F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1613" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAYFBMVEX////9/v71+ffF3dKhy7ScyrScybObybP6uCjxtCnwtCnvtCntsymzv4iNu6Zok2k1fV0ndFMjcU8hcE4gcE4gb00fb00fbkwebk0ebkwdbkwfbEkabEkVakkSZkIWRC0QvU6yAAAF70lEQVR42u2aa5OiOhCGuY2IpEhITDhykvj//+V2wFFUpoxEDVZ1f3C3dmbLx6bvr8nhCy1BaIRGaIRGaIRGaIRGaIRGaIRGaIRGaIRGaIT+GHQnR+u+B1rK3ozWS/kd0FIawxl1xlrH/QXQgMwoqbaDEUIPJmaQeEF3nWFku61qMhiwExrT2T7QEMy0Av/Wu9GAHbC5kSuGlpqT7Y7spgbYhEWjfgzd9RII692NxaROPHKQbsnu3oBa9t06oeeY68HxZEsjuTp5GBycVDexUVfbigzU9wHSBdmLoGccDXFBK0cNf7mBVqrXIXaQr4CeczTZ/n88ki25d7U0ug0ybboXQM86mh6PI/VNVCvDmqZcbk3ZUO2T209Dn5iPdIAm/dXvFsVPkBUF1a+AJr/QNTkF9MDMtrXLSMLPnpGGFZtyE+Bp958LavaB0C6kt2NIw8Sxq+F1ZD5ux0ivLkGtdFOUm0Arfxr+OEAeQbenPBxKhiMfmUl18vsZutNt8xMMvSkLjz7rCT1EBYSxKxynLLyHLtcCPVa8uqJj8tEr5l09rXmvCY+y1YHhAVXsVJCPEzsXFEjEy1vsoXiUZbCjfUYDv5JX76bU5yJYu5np8lg0LX7KINsUPnnoW6fPVeOShHcjU9dr2hRBVlKuVXgb19NMvA7ouzkPtjLOgqw1vXrlwPRLfcV8O1GfrwwLTcvuJaOpYdWuvlBPmGcHaiWXm5LqNaPpZPoAXnLNTIznu3x6c+kO/bmVnIb/EzPUu5VuLs7V7S91PdlvyS7atuV1QnCXGnK3CcRj9jvWOF9XhEwW213Ms4ffWUxqQ8G1p6uYu4tVVJh1n8WAGtrG+f7oLnks6t3U+9Tbm45RCm6mlHET9Wjqf1TvJt0u9lX9Gfni3Lpi6xeobiE0QiM0QiN0VOhOCs652KvvgRait6NpKbqvgN5La1tGGzDKrO3FF0Bza2mRJaNlOVVWqJVDS2VZDrRp+vuSU6vFqqH32jTpCJtlg7vhpWgtXzH0Xre5Q05z9wWVlg5xkiYZi0b9GFppmQ+uZa5waA2vbZPBvwC1WCu0sIUjpNYIKNFKQbHWLsSzJBf9Ss9i3FKIDRcLl71Qcds66iJSgCQPg6PN0jSlN3jctBnENb0LEOVtb4TmtgGXNncuhQeQpUl+c7ER0l+878S7oEdH5/qg7j9NcedqATnqL97bxd5OHmUhRPSMo52YxaAMltOfSEvzzNvyxizN44fQmwSycE69UQaaZK7/m/xukzxlhXkPtLSObPbW6KI9ydrz5xkeylM2+wTDoVXfurYy20ScY11Z2U8+X/qMo6GQtlq9AVozgJ53yBju50x0Kfsc9GzJfAl06w/NVgW9+SM86BAevz/rdJ4+Gx7sHeFxKhH270S8vO3Qhp6gTrM/kuUFJa9wJWKuoApXWLKJoK9MkTxRP8AZC/PwEbRz33zouRhO06mvVG+azN/TWdF6fF1pWRtnbsSYgR6HkquPo5Rtqbcx2OrfNDCJ04jB79YZ5+hcXgeO0Nbb9PLV+PG3EGDEgC5grqnlweZz058S3hYwm3osAS4M8us1FnYX9wDytQr66qCH1YrZAx++2tApLqwshjK7NJPevyMaNqyxtLNGSyl7bQ3NXUmmsdZxjxMCt2ODzhvWGms5o65AJ2mz4hOCqyBswIQmlue5O9dAa8iojXZi8jqLCT20jdNo4f5INzzegclX0Ie20eSTZsZinvK8T73QNjrabCA8ioa21sQ8mvof1dX5pu6a2RcJ+lxAyRNcxNYvUN1CaIRGaIRG6KjQKOh/AhoF/Y9Ao6D/GWgU9D91rEFB/yPQ7xP0A0T+eIJ+gMgfT9APEPnjCfoBIn9MQX+xyB9T0F8s8kcU9JeL/DEF/cV6eUxB/63QbxL0l4v88QT9AJE/nqAfIPLHE/QDRP54gn6AyB9P0A8Q+eMJ+gEiPwr6K9oRUdD/2LEGBf3PHSBR0P/gUR0F/Q9Cr8YQGqERGqERGqERGqERGqERGqERGqERGqERGqHD7B8VlUcNzyNV0wAAAABJRU5ErkJggg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>
+/* apply the saved theme before first paint so there is no flash */
+try { var t = JSON.parse(localStorage.getItem('tl:theme')); if (t && t !== 'auto') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ---------- themes ----------
+   Every theme sets every colour, so a preview swatch (which carries its own
+   data-theme attribute) never borrows colours from the page's theme. */
+:root, [data-theme] {
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+:root, [data-theme="garden"], [data-theme="auto"] {
+  color-scheme: light;
+  --bg: #F3F7F3; --surface: #FFFFFF; --ink: #16231C; --muted: #5F7067; --line: #D9E2DB;
+  --accent: #1E6E4C; --accent-ink: #FFFFFF; --accent-soft: #DCEFE4;
+  --mark: #F0B429; --mark-ink: #16231C; --danger: #B3372B;
+  --tab-s: 55%; --tab-l: 42%;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]), [data-theme="auto"] {
+    color-scheme: dark;
+    --bg: #0F1613; --surface: #18221D; --ink: #E6EEE9; --muted: #93A49A; --line: #2A3830;
+    --accent: #5CC694; --accent-ink: #0B1510; --accent-soft: #1F3A2D;
+    --mark: #F0B429; --mark-ink: #16231C; --danger: #F08A7E;
+    --tab-s: 55%; --tab-l: 62%;
+  }
+}
+[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #0F1613; --surface: #18221D; --ink: #E6EEE9; --muted: #93A49A; --line: #2A3830;
+  --accent: #5CC694; --accent-ink: #0B1510; --accent-soft: #1F3A2D;
+  --mark: #F0B429; --mark-ink: #16231C; --danger: #F08A7E;
+  --tab-s: 55%; --tab-l: 62%;
+}
+[data-theme="citrus"] {
+  color-scheme: light;
+  --bg: #FFF7EA; --surface: #FFFFFF; --ink: #2B1D0E; --muted: #7A6650; --line: #F0DFC4;
+  --accent: #C9420C; --accent-ink: #FFFFFF; --accent-soft: #FFE6CF;
+  --mark: #8CC63F; --mark-ink: #1B2A05; --danger: #B3261E;
+  --tab-s: 75%; --tab-l: 46%;
+}
+[data-theme="ocean"] {
+  color-scheme: light;
+  --bg: #EDF4F8; --surface: #FFFFFF; --ink: #0E2433; --muted: #547083; --line: #D2E1EA;
+  --accent: #0F5E86; --accent-ink: #FFFFFF; --accent-soft: #D5E9F4;
+  --mark: #FF7A59; --mark-ink: #3A1208; --danger: #B3372B;
+  --tab-s: 50%; --tab-l: 44%;
+}
+[data-theme="berry"] {
+  color-scheme: dark;
+  --bg: #1A1020; --surface: #251830; --ink: #F3E8F5; --muted: #B49BBE; --line: #3A2848;
+  --accent: #F072B6; --accent-ink: #2A0C1C; --accent-soft: #3D1F3C;
+  --mark: #FFD166; --mark-ink: #2A1E00; --danger: #FF8A80;
+  --tab-s: 70%; --tab-l: 68%;
+}
+[data-theme="paper"] {
+  color-scheme: light;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --bg: #F4EEE1; --surface: #FBF8F1; --ink: #2E2A24; --muted: #756A5A; --line: #E2D8C4;
+  --accent: #8C3B2A; --accent-ink: #FBF8F1; --accent-soft: #EFDCCF;
+  --mark: #5F7A3A; --mark-ink: #FBF8F1; --danger: #A12A1E;
+  --tab-s: 32%; --tab-l: 44%;
+}
+[data-theme="terminal"] {
+  color-scheme: dark;
+  --display: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+  --body: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+  --bg: #0A0D0A; --surface: #111711; --ink: #C8F7C5; --muted: #6F9B6C; --line: #213021;
+  --accent: #39FF88; --accent-ink: #031207; --accent-soft: #12301C;
+  --mark: #39FF88; --mark-ink: #031207; --danger: #FF6B61;
+  --tab-s: 90%; --tab-l: 60%;
+}
+[data-theme="contrast"] {
+  color-scheme: light;
+  --bg: #FFFFFF; --surface: #FFFFFF; --ink: #000000; --muted: #333333; --line: #3D3D3D;
+  --accent: #0033CC; --accent-ink: #FFFFFF; --accent-soft: #E3E9FF;
+  --mark: #000000; --mark-ink: #FFFFFF; --danger: #B00020;
+  --tab-s: 100%; --tab-l: 34%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100%;
+  background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.4 var(--body);
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg);
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+/* ---------- layout ---------- */
+.app { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+.side {
+  position: sticky; top: 0; align-self: start;
+  max-height: 100vh; max-height: 100dvh; overflow-y: auto;
+  padding: 1.5rem 1rem 2rem 1.25rem;
+  border-right: 1px solid var(--line);
+  min-height: 100vh; min-height: 100dvh;
+}
+.pane { padding: 1.5rem 2rem 6rem; max-width: 780px; width: 100%; }
+
+.brand { font: 700 1.6rem/1 var(--display); letter-spacing: -0.02em; margin: 0 0 1.1rem 0.5rem; }
+
+/* ---------- list of lists ---------- */
+.new-list { display: flex; gap: 0.4rem; margin-bottom: 0.9rem; }
+.field {
+  flex: 1; min-width: 0; height: 46px; padding: 0 0.85rem;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px;
+  font-size: 1rem;
+}
+.field::placeholder { color: var(--muted); }
+.field:focus { outline: none; border-color: var(--accent); }
+.btn {
+  height: 46px; padding: 0 1rem; border-radius: 12px; font-weight: 600;
+  background: var(--accent); color: var(--accent-ink); white-space: nowrap;
+}
+.btn.square { width: 46px; padding: 0; display: grid; place-items: center; flex: none; }
+.btn.quiet { background: transparent; color: var(--accent); border: 1.5px solid var(--line); }
+
+.nav { list-style: none; margin: 0; padding: 0; }
+.nav button {
+  width: 100%; min-height: 48px; padding: 0.5rem 0.75rem; border-radius: 12px;
+  display: flex; align-items: center; gap: 0.75rem; text-align: left;
+}
+.nav button:hover { background: var(--accent-soft); }
+.nav button[aria-current="true"] { background: var(--accent); color: var(--accent-ink); }
+.nav .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.nav .count { font-variant-numeric: tabular-nums; font-size: 0.875rem; opacity: 0.75; }
+.side-empty { color: var(--muted); margin: 0.5rem; font-size: 0.95rem; }
+
+/* ---------- open list ---------- */
+.head { display: flex; align-items: center; gap: 0.25rem; margin-bottom: 0.5rem; }
+.icon {
+  width: 44px; height: 44px; flex: none; border-radius: 10px;
+  display: grid; place-items: center; color: var(--muted);
+}
+.icon:hover { background: var(--accent-soft); color: var(--ink); }
+.icon.danger:hover { color: var(--danger); }
+.icon svg, .btn svg { width: 20px; height: 20px; }
+.back { display: none; margin-left: -0.6rem; }
+.title {
+  flex: 1; min-width: 0; height: 52px; padding: 0 0.5rem; margin-left: -0.5rem;
+  font: 700 clamp(1.6rem, 4.5vw, 2.25rem)/1 var(--display); letter-spacing: -0.025em;
+  background: transparent; border: 1.5px solid transparent; border-radius: 10px;
+  text-overflow: ellipsis;
+}
+.title:hover { border-color: var(--line); }
+.title:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+
+.add-wrap {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg); padding: 0.5rem 0 0.6rem; margin-bottom: 0.5rem;
+}
+.add { display: flex; gap: 0.4rem; }
+.add .field { height: 52px; font-size: 1.0625rem; border-radius: 14px; }
+.add .btn { height: 52px; width: 52px; border-radius: 14px; }
+.suggest { display: flex; gap: 0.4rem; overflow-x: auto; padding-top: 0.5rem; scrollbar-width: none; }
+.suggest::-webkit-scrollbar { display: none; }
+.pill {
+  height: 36px; padding: 0 0.8rem; border-radius: 18px; white-space: nowrap; flex: none;
+  background: var(--surface); border: 1.5px solid var(--line); font-size: 0.9375rem;
+}
+.pill:hover { border-color: var(--accent); }
+.pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* a section is one bordered card: coloured title bar + its items */
+.group {
+  margin: 0 0 0.85rem; background: var(--surface); border-radius: 14px; overflow: hidden;
+  border: 1.5px solid var(--line);
+  border-left: 5px solid hsl(var(--h, 150) var(--tab-s) var(--tab-l));
+}
+.group.plain { border-left-color: var(--line); }
+.group-head {
+  display: flex; align-items: center; gap: 0.5rem; margin: 0;
+  min-height: 44px; padding: 0.15rem 0.15rem 0.15rem 0.8rem;
+  font: 700 0.9375rem/1.2 var(--display); color: var(--ink);
+  background: hsl(var(--h, 150) var(--tab-s) var(--tab-l) / 0.13);
+  border-bottom: 1px solid var(--line);
+}
+.group.plain .group-head { background: transparent; }
+.group-head[data-drag] {
+  cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.group-head .gname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.group-head .n { font: 500 0.8125rem/1 var(--body); color: var(--muted); font-variant-numeric: tabular-nums; }
+.grip {
+  width: 40px; height: 40px; flex: none; border-radius: 10px; display: grid; place-items: center;
+  color: var(--muted); cursor: grab; touch-action: none;
+}
+.grip:hover { background: var(--accent-soft); color: var(--ink); }
+.grip svg { width: 18px; height: 18px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items.standalone { background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; }
+
+/* while dragging a section, every section folds to its title so they are easy to reorder */
+body.reordering { user-select: none; -webkit-user-select: none; }
+body.reordering * { cursor: grabbing !important; }
+body.reordering .group .items,
+body.reordering .done-head, body.reordering .done-list, body.reordering #items > .empty { display: none; }
+body.reordering .group-head { border-bottom: 0; }
+.group.lifted { position: relative; z-index: 6; box-shadow: 0 16px 32px -10px rgba(0,0,0,0.4); }
+.group.shifting { transition: transform 0.16s ease; }
+.item { display: flex; align-items: center; min-height: 44px; padding-right: 0.15rem; }
+.item + .item { border-top: 1px solid var(--line); }
+.toggle {
+  flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 0.7rem;
+  padding: 0.3rem 0.25rem 0.3rem 0.8rem; text-align: left;
+}
+.box {
+  width: 22px; height: 22px; flex: none; border-radius: 50%;
+  border: 2px solid var(--muted); display: grid; place-items: center;
+  transition: background 0.12s, border-color 0.12s, transform 0.12s;
+}
+.box svg { width: 13px; height: 13px; opacity: 0; color: var(--mark-ink); }
+.toggle:hover .box { border-color: var(--accent); }
+.toggle:active .box { transform: scale(0.88); }
+.item.done .box { background: var(--mark); border-color: var(--mark); }
+.item.done .box svg { opacity: 1; }
+.desc { font-size: 1rem; line-height: 1.3; overflow-wrap: anywhere; }
+.item.done .desc { color: var(--muted); text-decoration: line-through; }
+.item .icon { opacity: 0.7; width: 40px; height: 40px; }
+.item .icon svg { width: 18px; height: 18px; }
+.item.flash { animation: flash 0.9s ease-out; }
+@keyframes flash { from { background: var(--accent-soft); } to { background: transparent; } }
+
+.item.editing { display: block; padding: 0.6rem; background: var(--accent-soft); }
+.edit-row { display: flex; gap: 0.4rem; }
+.types { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; align-items: center; }
+.types .field { flex: 0 1 9rem; height: 36px; border-radius: 18px; font-size: 0.9375rem; }
+.types-label { font-size: 0.875rem; color: var(--muted); margin-right: 0.15rem; }
+
+.done-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin: 1.5rem 0 0.4rem 0.25rem; }
+.done-toggle { font: 500 0.9375rem/1.2 var(--display); color: var(--muted); min-height: 40px; display: flex; align-items: center; gap: 0.35rem; }
+.done-toggle svg { width: 16px; height: 16px; transition: transform 0.15s; }
+.done-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.spacer { flex: 1; }
+.link { color: var(--accent); font-weight: 500; font-size: 0.9375rem; min-height: 40px; padding: 0 0.35rem; border-radius: 8px; }
+.link:hover { text-decoration: underline; }
+.link.danger { color: var(--danger); }
+
+.empty { color: var(--muted); padding: 2rem 0.25rem; max-width: 34rem; }
+.empty strong { display: block; color: var(--ink); font: 700 1.25rem/1.2 var(--display); margin-bottom: 0.4rem; }
+.empty code { font: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0 0.3rem; color: var(--ink); }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 0; transform: translate(-50%, 150%);
+  margin-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; gap: 0.75rem; max-width: calc(100vw - 2rem);
+  background: var(--ink); color: var(--bg); border-radius: 14px; padding: 0.4rem 0.5rem 0.4rem 1rem;
+  transition: transform 0.2s ease; z-index: 20; visibility: hidden;
+}
+.toast.show { transform: translate(-50%, 0); visibility: visible; }
+.toast span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toast button { height: 36px; padding: 0 0.9rem; border-radius: 10px; font-weight: 600; background: var(--mark); color: var(--mark-ink); flex: none; }
+.toast button:hover { filter: brightness(1.08); }
+
+/* ---------- small screens: one pane at a time ---------- */
+@media (max-width: 799px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; max-height: none; border-right: 0; padding: 1.25rem 1rem 3rem; }
+  .pane { padding: 0.5rem 1rem 6rem; }
+  body[data-view="list"] .side { display: none; }
+  body[data-view="lists"] .pane { display: none; }
+  .back { display: grid; }
+  .nav button { min-height: 56px; background: var(--surface); margin-bottom: 0.4rem; font-size: 1.0625rem; }
+  .title { margin-left: 0; }
+}
+@media (hover: hover) and (min-width: 800px) {
+  .item .icon { opacity: 0; }
+  .item:hover .icon, .item:focus-within .icon { opacity: 0.8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- step two: setup, settings, sync status ---------- */
+body[data-view="setup"] .app { display: none; }
+.setup { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 1.25rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem; margin-bottom: 1rem; }
+.setup .card { width: 100%; max-width: 30rem; margin: 0; }
+.setup .brand { margin-left: 0; }
+.card h3 { font: 700 1.125rem/1.2 var(--display); margin: 0 0 0.5rem; }
+.card p { margin: 0 0 0.9rem; color: var(--muted); }
+.card label { display: block; font-weight: 500; font-size: 0.9375rem; margin-bottom: 0.8rem; }
+.card label .field { display: block; width: 100%; margin-top: 0.3rem; font-weight: 400; }
+.card .hint { font-size: 0.875rem; }
+.card .error { color: var(--danger); font-weight: 500; }
+.btn[disabled] { opacity: 0.6; cursor: default; }
+.btn.quiet.danger { color: var(--danger); }
+.page-title { flex: 1; font: 700 clamp(1.6rem, 4.5vw, 2.25rem)/1 var(--display); letter-spacing: -0.025em; margin: 0; height: 52px; display: flex; align-items: center; }
+.side-foot { display: flex; align-items: center; gap: 0.5rem; margin-top: 1.25rem; padding-left: 0.5rem; }
+.sync { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--muted); }
+.sync .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
+.sync[data-state="ok"] .dot { background: var(--accent); }
+.sync[data-state="offline"] .dot { background: var(--mark); }
+.sync[data-state="auth"] .dot, .sync[data-state="error"] .dot { background: var(--danger); }
+.banner {
+  display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+  background: var(--surface); border: 1.5px solid var(--mark); border-radius: 12px;
+  padding: 0.6rem 0.85rem; margin: 0.5rem 0; font-size: 0.9375rem;
+}
+.banner[data-state="auth"], .banner[data-state="error"] { border-color: var(--danger); }
+.banner span { flex: 1; min-width: 12rem; }
+@media (max-width: 799px) {
+  body[data-view="settings"] .side { display: none; }
+}
+.back.always { display: grid; }
+
+/* ---------- step three: weekly items ---------- */
+.item.weekly .toggle { cursor: default; }
+.item.weekly .box, .item.weekly .toggle:hover .box { border: 2px dashed var(--accent); }
+.item.weekly .toggle:active .box { transform: none; }
+.item.weekly .box svg { opacity: 1; width: 12px; height: 12px; color: var(--accent); }
+.tag {
+  flex: none; margin-left: auto; margin-right: 0.35rem; padding: 0.15rem 0.5rem; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 600; line-height: 1.3;
+}
+.icon-gap { width: 40px; flex: none; }
+.switch { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.7rem; min-height: 44px; text-align: left; }
+.track { position: relative; width: 44px; height: 26px; flex: none; border-radius: 13px; background: var(--muted); transition: background 0.15s; }
+.thumb {
+  position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--surface); box-shadow: 0 1px 2px rgba(0,0,0,0.3); transition: transform 0.15s;
+}
+.switch[aria-checked="true"] .track { background: var(--accent); }
+.switch[aria-checked="true"] .thumb { transform: translateX(18px); background: var(--accent-ink); }
+.switch-text { display: flex; flex-direction: column; font-size: 0.9375rem; font-weight: 600; }
+.switch-text span { font-size: 0.8125rem; font-weight: 400; color: var(--muted); }
+
+/* ---------- step three: theme picker ---------- */
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.6rem; }
+.swatch {
+  position: relative; display: flex; flex-direction: column; gap: 0.3rem; padding: 0.55rem 0.55rem 0.65rem;
+  border-radius: 14px; text-align: left; background: var(--bg); color: var(--ink);
+  border: 1.5px solid var(--line); font-family: var(--body);
+}
+.swatch[aria-pressed="true"] .sw-note { padding-right: 1.4rem; }
+.swatch:hover { border-color: var(--accent); }
+.swatch[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.swatch[aria-pressed="true"]::after {
+  content: "✓"; position: absolute; bottom: 0.5rem; right: 0.5rem; width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; font: 700 0.75rem/1 system-ui, sans-serif;
+  background: var(--accent); color: var(--accent-ink);
+}
+.sw-prev {
+  display: flex; align-items: center; gap: 0.4rem; height: 44px; padding: 0 0.45rem; margin-bottom: 0.2rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 9px;
+  border-left: 4px solid hsl(28 var(--tab-s) var(--tab-l));
+}
+.sw-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--mark); flex: none; }
+.sw-lines { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.sw-lines i { display: block; height: 5px; border-radius: 3px; background: var(--ink); opacity: 0.8; }
+.sw-lines i + i { width: 60%; background: var(--muted); }
+.sw-chip { width: 20px; height: 20px; border-radius: 6px; background: var(--accent); flex: none; }
+.sw-name { font: 700 0.95rem/1.15 var(--display); }
+.sw-note { font-size: 0.78rem; line-height: 1.3; color: var(--muted); }
+</style>
+</head>
+<body data-view="lists">
+
+<div class="setup" id="setup" hidden>
+  <form class="card" id="setupForm" autocomplete="off">
+    <h1 class="brand">Lists</h1>
+    <p>Connect this device to your Upstash Redis database. You only do this once per device.</p>
+    <label>REST URL
+      <input class="field" id="setupUrl" placeholder="https://your-database.upstash.io" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false">
+    </label>
+    <label>REST token
+      <input class="field" id="setupToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false">
+    </label>
+    <p class="hint">Tip: paste the whole REST snippet from the Upstash console (the two <code>UPSTASH_REDIS_REST_…</code> lines) into either box and both are filled in.</p>
+    <p class="error" id="setupError" hidden></p>
+    <button class="btn" id="setupBtn">Connect</button>
+  </form>
+</div>
+
+<div class="app" id="app">
+  <aside class="side" aria-label="Your lists">
+    <h1 class="brand">Lists</h1>
+    <form class="new-list" id="newListForm" autocomplete="off">
+      <input class="field" id="newListName" placeholder="New list" aria-label="New list name" enterkeyhint="done" maxlength="80">
+      <button class="btn square" aria-label="Create list" title="Create list">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </form>
+    <ul class="nav" id="nav"></ul>
+    <p class="side-empty" id="sideEmpty" hidden></p>
+    <div class="side-foot">
+      <span class="sync" id="syncState" data-state="idle"><i class="dot"></i><span id="syncText">Connecting…</span></span>
+      <button class="icon" id="openSettings" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <main class="pane">
+    <div class="banner" id="banner" hidden>
+      <span id="bannerText"></span>
+      <button type="button" class="link" id="bannerAction" hidden>Open settings</button>
+    </div>
+
+    <div id="noList" class="empty" hidden>
+      <strong>Pick a list, or create one</strong>
+      Lists are shared with everyone connected to the same Upstash database.
+    </div>
+
+    <div id="open" hidden>
+      <div class="head">
+        <button class="icon back" data-back aria-label="Back to all lists" title="All lists">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <input class="title" id="title" aria-label="List name (edit to rename)" title="Click to rename" enterkeyhint="done" maxlength="80" autocomplete="off">
+        <button class="icon danger" id="deleteList" aria-label="Delete list" title="Delete list">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>
+        </button>
+      </div>
+
+      <div class="add-wrap">
+        <form class="add" id="addForm" autocomplete="off">
+          <input class="field" id="addInput" placeholder="Add items: milk, eggs, bread" aria-label="Add items" enterkeyhint="done" autocapitalize="sentences">
+          <button class="btn square" aria-label="Add" title="Add">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </form>
+        <div class="suggest" id="suggest" hidden></div>
+      </div>
+
+      <div id="items"></div>
+    </div>
+
+    <section id="settings" hidden>
+      <div class="head">
+        <button class="icon back always" data-back aria-label="Back to all lists" title="All lists">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <h2 class="page-title">Settings</h2>
+      </div>
+
+      <div class="card">
+        <h3>Appearance</h3>
+        <p>Your theme is saved on this device only, so everyone sharing your lists can pick their own.</p>
+        <div class="themes" id="themes"></div>
+      </div>
+
+      <form class="card" id="credForm" autocomplete="off">
+        <h3>Upstash connection</h3>
+        <p>Change these to point this device at a different database or to replace a token.</p>
+        <label>REST URL
+          <input class="field" id="credUrl" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false">
+        </label>
+        <label>REST token
+          <input class="field" id="credToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false">
+        </label>
+        <p class="error" id="credError" hidden></p>
+        <button class="btn" id="credBtn">Save and reconnect</button>
+      </form>
+
+      <div class="card">
+        <h3>Sync</h3>
+        <p id="syncInfo"></p>
+        <button type="button" class="btn quiet" id="syncNow">Sync now</button>
+      </div>
+
+      <div class="card">
+        <h3>This device</h3>
+        <p>Disconnecting removes the saved credentials and the offline copy of your lists from this device. The lists themselves stay in Upstash.</p>
+        <button type="button" class="btn quiet danger" id="disconnect">Disconnect this device</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastMsg"></span>
+  <button id="toastUndo" type="button">Undo</button>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   DATA MODEL
+
+   Remote (Upstash Redis): ONE hash, key REMOTE_KEY. Every list and every
+   item is its own field, holding a small JSON document:
+
+     list:<id>  -> { id, name, status, created, updated }
+     item:<id>  -> { id, list, description, type, status, complete, weekly, created, updated }
+                   weekly: true = a staple that always stays on the list (can't be checked off or deleted)
+     order:<listId>
+                -> { list, types: [ "produce", "dairy", ... ], updated }
+                   the order the user dragged that list's sections into ("" = No type)
+     cat:<listId>:<description lowercased>
+                -> { list, key, type, updated }   category the user chose for that
+                                                 item on that list ("" = no category)
+
+     status: "active" | "deleted"   (deleted = tombstone, purged after 30 days)
+
+   Why one hash with a field per item instead of one JSON blob per list:
+   two people editing the same list each write only the item they touched
+   (HSET of one field), so they can never overwrite each other's items.
+   If two people change the SAME item, the copy with the later `updated`
+   timestamp wins.
+
+   Local (browser storage), per device:
+     tl:creds        -> { url, token }          Upstash REST credentials
+     tl:cache        -> { field: doc, ... }     offline copy of the hash
+     tl:dirty        -> [ field, ... ]          changes not yet pushed
+     tl:last         -> last opened list id
+     tl:theme        -> colour theme for this device
+
+   Sync cycle (on load, after every change, every POLL_MS while visible):
+     1. HGETALL the hash
+     2. merge into local, newest `updated` wins per field
+     3. HSET whatever is still newer locally; HDEL expired tombstones
+   ===================================================================== */
+const REMOTE_KEY = 'tl:data';
+const LS = { creds: 'tl:creds', cache: 'tl:cache', dirty: 'tl:dirty', last: 'tl:last', theme: 'tl:theme' };
+const POLL_MS = 5000;        // how often to check for other people's changes
+const RETRY_MS = 15000;      // how often to retry while offline
+const TOMBSTONE_DAYS = 30;
+
+const fallback = new Map(); // used if browser storage is unavailable
+const Local = {
+  read(key, dflt) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw != null) return JSON.parse(raw);
+    } catch (e) { /* fall through */ }
+    return fallback.has(key) ? JSON.parse(fallback.get(key)) : dflt;
+  },
+  write(key, value) {
+    const raw = JSON.stringify(value);
+    fallback.set(key, raw);
+    try { localStorage.setItem(key, raw); } catch (e) { /* kept in memory only */ }
+  },
+  remove(key) {
+    fallback.delete(key);
+    try { localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
+};
+
+/* ---------- state ---------- */
+let creds = null;            // { url, token }
+const docs = new Map();      // field -> document (lists and items)
+const dirty = new Set();     // fields changed locally and not yet pushed
+let currentId = null;
+let editingId = null;
+let doneOpen = true;
+let syncState = 'idle';      // idle | ok | offline | auth | error
+let syncMessage = '';
+let lastSync = 0;
+let everSynced = false;
+
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+const now = () => Date.now();
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const finePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const view = () => document.body.dataset.view;
+
+const listField = id => 'list:' + id;
+const itemField = id => 'item:' + id;
+const orderField = listId => 'order:' + listId;
+const isOpen = it => it.weekly || !it.complete;   // weekly items are always still to buy
+const byCreated = (a, b) => (a.created || 0) - (b.created || 0) || String(a.id).localeCompare(String(b.id));
+
+function activeLists() {
+  const out = [];
+  docs.forEach((d, f) => { if (f.startsWith('list:') && d.status !== 'deleted') out.push(d); });
+  return out.sort(byCreated);
+}
+function itemsOf(listId) {
+  const out = [];
+  docs.forEach((d, f) => { if (f.startsWith('item:') && d.list === listId && d.status !== 'deleted') out.push(d); });
+  return out.sort(byCreated);
+}
+function current() {
+  const l = currentId ? docs.get(listField(currentId)) : null;
+  return l && l.status !== 'deleted' ? l : null;
+}
+function findItem(id) {
+  const it = docs.get(itemField(id));
+  return it && it.status !== 'deleted' ? it : null;
+}
+
+/* Record a local change. `updated` always moves forward, so a local edit
+   beats the version it was based on even if another device's clock is ahead. */
+function put(field, doc) {
+  doc.updated = Math.max(now(), (doc.updated || 0) + 1);
+  docs.set(field, doc);
+  dirty.add(field);
+}
+function persist() {
+  Local.write(LS.cache, Object.fromEntries(docs));
+  Local.write(LS.dirty, [...dirty]);
+}
+function commit() { persist(); render(); queueSync(); }
+
+/* ---------- Upstash REST ---------- */
+function fail(kind, message) { const e = new Error(message || kind); e.kind = kind; return e; }
+
+async function redis(commands, c) {
+  let res;
+  try {
+    res = await fetch(c.url + '/pipeline', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + c.token, 'Content-Type': 'application/json' },
+      body: JSON.stringify(commands)
+    });
+  } catch (e) { throw fail('offline'); }
+  if (res.status === 401 || res.status === 403) throw fail('auth');
+  let out = null;
+  try { out = await res.json(); } catch (e) { /* not JSON */ }
+  if (!res.ok) throw fail('error', (out && out.error) || ('HTTP ' + res.status));
+  if (!Array.isArray(out)) throw fail('error', 'Unexpected response');
+  const bad = out.find(r => r && r.error);
+  if (bad) throw fail('error', bad.error);
+  return out.map(r => r.result);
+}
+
+async function fetchRemote(c) {
+  const [raw] = await redis([['HGETALL', REMOTE_KEY]], c);
+  const remote = new Map();
+  const take = (field, value) => {
+    try { const d = JSON.parse(value); if (d && typeof d === 'object') remote.set(field, d); } catch (e) { /* skip bad field */ }
+  };
+  if (Array.isArray(raw)) for (let i = 0; i + 1 < raw.length; i += 2) take(raw[i], raw[i + 1]);
+  else if (raw && typeof raw === 'object') Object.entries(raw).forEach(([f, v]) => take(f, typeof v === 'string' ? v : JSON.stringify(v)));
+  return remote;
+}
+
+/* ---------- sync ---------- */
+let syncing = false, syncAgain = false, pollTimer = null, queueTimer = null;
+
+function queueSync() { clearTimeout(queueTimer); queueTimer = setTimeout(sync, 250); }
+
+async function sync() {
+  if (!creds) return;
+  if (syncing) { syncAgain = true; return; }
+  syncing = true; syncAgain = false;
+  clearTimeout(pollTimer);
+  const using = creds;
+  let changed = false;
+  try {
+    const remote = await fetchRemote(using);
+    if (creds !== using) return; // credentials changed mid-flight
+
+    // merge: newest `updated` wins, field by field
+    remote.forEach((r, f) => {
+      const l = docs.get(f);
+      const ru = r.updated || 0, lu = l ? (l.updated || 0) : -1;
+      if (ru > lu) { docs.set(f, r); dirty.delete(f); changed = true; }
+      else if (ru === lu) dirty.delete(f);
+      else dirty.add(f);
+    });
+    // gone from remote and not waiting to be pushed: it was purged elsewhere
+    [...docs.keys()].forEach(f => { if (!remote.has(f) && !dirty.has(f)) { docs.delete(f); changed = true; } });
+
+    // expire old tombstones, and items whose list no longer exists
+    const cutoff = now() - TOMBSTONE_DAYS * 864e5;
+    const purge = new Set();
+    docs.forEach((d, f) => { if (d.status === 'deleted' && (d.updated || 0) < cutoff) purge.add(f); });
+    docs.forEach((d, f) => {
+      if ((f.startsWith('item:') || f.startsWith('cat:') || f.startsWith('order:')) && (!docs.has(listField(d.list)) || purge.has(listField(d.list)))) purge.add(f);
+    });
+    purge.forEach(f => { docs.delete(f); dirty.delete(f); });
+
+    // push what is still newer here
+    const sent = new Map();
+    const hset = ['HSET', REMOTE_KEY];
+    dirty.forEach(f => {
+      const d = docs.get(f);
+      if (!d) { dirty.delete(f); return; }
+      hset.push(f, JSON.stringify(d));
+      sent.set(f, d.updated);
+    });
+    const commands = [];
+    if (sent.size) commands.push(hset);
+    const expired = [...purge].filter(f => remote.has(f));
+    if (expired.length) commands.push(['HDEL', REMOTE_KEY, ...expired]);
+    if (commands.length) {
+      await redis(commands, using);
+      // only clear what was not edited again while the request was in flight
+      sent.forEach((u, f) => { const d = docs.get(f); if (d && d.updated === u) dirty.delete(f); });
+    }
+    lastSync = now();
+    if (!everSynced) { everSynced = true; changed = true; }
+    setSync('ok');
+  } catch (e) {
+    setSync(e.kind === 'auth' ? 'auth' : e.kind === 'offline' ? 'offline' : 'error', e.message);
+  } finally {
+    syncing = false;
+    if (creds === using) {
+      persist();
+      if (changed) afterRemoteChange();
+    }
+    if (creds) { if (syncAgain || creds !== using) queueSync(); else schedulePoll(); }
+  }
+}
+
+function schedulePoll() {
+  clearTimeout(pollTimer);
+  if (!creds || syncState === 'auth' || document.visibilityState === 'hidden') return;
+  pollTimer = setTimeout(sync, syncState === 'ok' ? POLL_MS : RETRY_MS);
+}
+
+function afterRemoteChange() {
+  if (currentId && !current()) {
+    // the open list was deleted on another device
+    currentId = null; editingId = null;
+    if (view() === 'list') document.body.dataset.view = 'lists';
+    toast('This list was deleted on another device');
+  }
+  if (editingId && !findItem(editingId)) editingId = null;
+  renderNav();
+  if (!editingId) renderOpen(); // don't yank an editor out from under the user
+}
+
+function setSync(state, message) {
+  syncState = state; syncMessage = message || '';
+  const waiting = dirty.size;
+  const el = $('syncState');
+  el.dataset.state = state;
+  $('syncText').textContent =
+    state === 'ok' ? 'Synced' :
+    state === 'offline' ? (waiting ? `Offline · ${waiting} to sync` : 'Offline') :
+    state === 'auth' ? 'Not connected' :
+    state === 'error' ? 'Sync problem' : 'Connecting…';
+
+  const banner = $('banner');
+  banner.hidden = state === 'ok' || state === 'idle';
+  banner.dataset.state = state;
+  $('bannerAction').hidden = state === 'offline';
+  $('bannerText').textContent =
+    state === 'offline' ? 'Offline. Changes are saved on this device and will sync when you’re back online.' :
+    state === 'auth' ? 'Upstash rejected the saved token.' :
+    state === 'error' ? `Upstash returned an error: ${syncMessage}` : '';
+  renderSyncInfo();
+}
+
+function renderSyncInfo() {
+  if ($('settings').hidden) return;
+  const waiting = dirty.size;
+  const when = lastSync ? new Date(lastSync).toLocaleTimeString() : 'not yet';
+  $('syncInfo').textContent =
+    `Last synced: ${when}. ` +
+    (waiting ? `${waiting} ${waiting === 1 ? 'change is' : 'changes are'} waiting to sync.` : 'Everything on this device is saved to Upstash.');
+}
+
+/* ---------- credentials ---------- */
+function normalizeUrl(s) {
+  s = s.trim().replace(/^["']|["']$/g, '').replace(/\/+$/, '');
+  if (s && !/^https?:\/\//i.test(s)) s = 'https://' + s;
+  return s;
+}
+// Paste of the console snippet (URL line + TOKEN line) fills both boxes.
+function parseSnippet(text) {
+  const u = text.match(/https:\/\/[^\s"']+/);
+  const t = text.match(/TOKEN\s*[=:]\s*["']?([^\s"']+)/i);
+  return u && t ? { url: u[0], token: t[1] } : null;
+}
+function wirePaste(urlEl, tokenEl) {
+  [urlEl, tokenEl].forEach(el => el.addEventListener('paste', e => {
+    const got = parseSnippet((e.clipboardData || window.clipboardData).getData('text') || '');
+    if (!got) return;
+    e.preventDefault();
+    urlEl.value = got.url; tokenEl.value = got.token;
+  }));
+}
+
+async function connect(urlEl, tokenEl, errorEl, btn) {
+  const next = { url: normalizeUrl(urlEl.value), token: tokenEl.value.trim().replace(/^["']|["']$/g, '') };
+  errorEl.hidden = true;
+  if (!next.url || !next.token) { errorEl.textContent = 'Enter both the REST URL and the REST token.'; errorEl.hidden = false; return; }
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Connecting…';
+  try {
+    await fetchRemote(next); // proves the URL and token work
+    const sameDb = creds && creds.url === next.url;
+    if (!sameDb) clearLocalData();
+    creds = next;
+    Local.write(LS.creds, creds);
+    boot();
+  } catch (e) {
+    errorEl.textContent =
+      e.kind === 'auth' ? 'Upstash rejected that token. Check that you copied the standard token, not the read-only one.' :
+      e.kind === 'offline' ? 'Couldn’t reach that address. Check the URL and your connection.' :
+      `Upstash returned an error: ${e.message}`;
+    errorEl.hidden = false;
+  } finally {
+    btn.disabled = false; btn.textContent = label;
+  }
+}
+function clearLocalData() {
+  docs.clear(); dirty.clear();
+  Local.remove(LS.cache); Local.remove(LS.dirty); Local.remove(LS.last);
+  currentId = null; editingId = null; everSynced = false; lastSync = 0;
+}
+function showSetup() {
+  clearTimeout(pollTimer);
+  document.body.dataset.view = 'setup';
+  $('setup').hidden = false;
+  $('setupUrl').value = ''; $('setupToken').value = '';
+  if (finePointer()) $('setupUrl').focus();
+}
+function boot() {
+  $('setup').hidden = true;
+  docs.clear(); dirty.clear();
+  Object.entries(Local.read(LS.cache, {}) || {}).forEach(([f, d]) => docs.set(f, d));
+  (Local.read(LS.dirty, []) || []).forEach(f => { if (docs.has(f)) dirty.add(f); });
+  setSync('idle');
+  const last = Local.read(LS.last, null);
+  openList(last && docs.has(listField(last)) ? last : null);
+  if (!currentId && finePointer()) $('newListName').focus();
+  sync();
+}
+
+/* ---------- types ---------- */
+const DEFAULT_TYPES = {
+  'Produce': 'apple banana orange lemon lime grape berry strawberry blueberry raspberry avocado tomato potato onion garlic carrot celery lettuce spinach kale cucumber pepper broccoli cauliflower mushroom zucchini corn herb cilantro parsley basil ginger pear peach melon mango salad cabbage squash scallion fruit vegetable',
+  'Dairy': 'milk butter cheese yogurt yoghurt cream egg cheddar mozzarella parmesan feta',
+  'Meat': 'chicken beef pork bacon sausage ham turkey steak lamb mince',
+  'Bakery': 'bread bagel bun roll tortilla muffin croissant baguette pita',
+  'Pantry': 'rice pasta flour sugar salt oil vinegar cereal oat bean lentil sauce ketchup mustard mayo mayonnaise honey jam peanut_butter spice noodle soup stock broth cracker chip nut chocolate cookie',
+  'Frozen': 'frozen ice_cream pizza fries popsicle',
+  'Drinks': 'water juice soda coffee tea beer wine seltzer kombucha lemonade',
+  'Household': 'paper_towel toilet_paper tissue detergent soap sponge trash_bag bin_bag foil bleach cleaner battery light_bulb laundry napkin',
+  'Personal care': 'shampoo conditioner toothpaste toothbrush deodorant razor floss sunscreen lotion vitamin bandage ibuprofen'
+};
+const KEYWORDS = [];
+for (const [type, words] of Object.entries(DEFAULT_TYPES)) {
+  for (const w of words.split(' ')) {
+    const word = w.replace(/_/g, ' ');
+    const forms = /y$/.test(word) ? `${word}|${word.slice(0, -1)}ies` : `${word}(?:e?s)?`;
+    KEYWORDS.push({ type, len: word.length, re: new RegExp(`(?:^|[^a-z])(?:${forms})(?:$|[^a-z])`, 'i') });
+  }
+}
+KEYWORDS.sort((a, b) => b.len - a.len); // longest keyword wins: "peanut butter" beats "butter"
+
+/* Category memory lives in Upstash next to the list, one field per item name,
+   so everyone sharing the list gets the same categories.
+   Lookup order: this list's memory, then the most recent choice on any other
+   list, then the built-in keywords. */
+const catKey = description => description.trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 200);
+const catField = (listId, key) => 'cat:' + listId + ':' + key;
+function guessType(description, listId) {
+  const key = catKey(description);
+  const own = docs.get(catField(listId, key));
+  if (own) return own.type;
+  let best = null;
+  docs.forEach((d, f) => {
+    if (f.startsWith('cat:') && d.key === key && (!best || (d.updated || 0) > (best.updated || 0))) best = d;
+  });
+  if (best) return best.type;
+  const hit = KEYWORDS.find(k => k.re.test(key));
+  return hit ? hit.type : '';
+}
+function remember(listId, description, type) {
+  const key = catKey(description);
+  if (!key) return;
+  const f = catField(listId, key);
+  const prev = docs.get(f);
+  if (prev && prev.type === type) return;
+  put(f, { list: listId, key, type });
+}
+function allTypes(listId) {
+  const seen = new Map();
+  const add = t => { if (t && !seen.has(t.toLowerCase())) seen.set(t.toLowerCase(), t); };
+  itemsOf(listId).forEach(it => add(it.type));
+  Object.keys(DEFAULT_TYPES).forEach(add);
+  docs.forEach((d, f) => { if (f.startsWith('item:') && d.status !== 'deleted') add(d.type); });
+  return [...seen.values()];
+}
+function normalizeType(raw, listId) {
+  const t = raw.trim().replace(/\s+/g, ' ');
+  if (!t) return '';
+  const match = allTypes(listId).find(x => x.toLowerCase() === t.toLowerCase());
+  return match || t.charAt(0).toUpperCase() + t.slice(1);
+}
+function hue(type) {
+  let h = 0;
+  for (let i = 0; i < type.length; i++) h = (h * 31 + type.charCodeAt(i)) % 360;
+  return h;
+}
+
+/* ---------- list operations ---------- */
+function createList(name) {
+  const id = uid();
+  put(listField(id), { id, name, status: 'active', created: now() });
+  persist(); queueSync();
+  openList(id, true);
+}
+function openList(id, focusAdd) {
+  currentId = id && docs.has(listField(id)) && docs.get(listField(id)).status !== 'deleted' ? id : null;
+  editingId = null;
+  if (currentId) Local.write(LS.last, currentId);
+  document.body.dataset.view = currentId ? 'list' : 'lists';
+  $('addInput').value = '';
+  render();
+  window.scrollTo(0, 0);
+  if (currentId && (focusAdd || finePointer())) $('addInput').focus();
+}
+function renameList(name) {
+  const list = current();
+  name = name.trim();
+  if (!list) return;
+  if (!name) { $('title').value = list.name; return; }
+  if (name === list.name) return;
+  list.name = name;
+  put(listField(list.id), list);
+  persist(); renderNav(); queueSync();
+}
+function deleteList() {
+  const list = current();
+  if (!list) return;
+  list.status = 'deleted';
+  put(listField(list.id), list);
+  persist(); queueSync();
+  openList(null);
+  toast(`Deleted “${list.name}”`, () => {
+    list.status = 'active';
+    put(listField(list.id), list);
+    persist(); queueSync();
+    openList(list.id);
+  });
+}
+
+/* ---------- item operations ---------- */
+function addFromText(text) {
+  const list = current();
+  if (!list) return;
+  let flashId = null, n = 0;
+  const existingItems = itemsOf(list.id);
+  for (const part of text.split(/[,\n]+/)) {
+    let description = part.trim();
+    if (!description) continue;
+    let type = null;
+    const tag = description.match(/(?:^|\s)#([^#]+)$/);
+    if (tag) {
+      type = normalizeType(tag[1], list.id);
+      description = description.slice(0, tag.index).trim();
+      if (!description) continue;
+    }
+    const existing = existingItems.find(it => it.description.toLowerCase() === description.toLowerCase());
+    if (existing) {
+      // Already on the list: bring it back instead of duplicating.
+      let touched = false;
+      if (existing.complete) { existing.complete = false; touched = true; }
+      if (type !== null && existing.type !== type) { existing.type = type; remember(list.id, description, type); touched = true; }
+      if (touched) put(itemField(existing.id), existing);
+      flashId = existing.id;
+      continue;
+    }
+    if (type !== null) remember(list.id, description, type);
+    const item = {
+      id: uid(), list: list.id, description,
+      type: type !== null ? type : guessType(description, list.id),
+      status: 'active', complete: false, created: now() + n++
+    };
+    put(itemField(item.id), item);
+    existingItems.push(item);
+  }
+  commit();
+  if (flashId) flash(flashId);
+}
+function toggleItem(id) {
+  const it = findItem(id); if (!it || it.weekly) return;
+  it.complete = !it.complete;
+  put(itemField(id), it);
+  commit();
+}
+function deleteItems(ids, message) {
+  const hit = ids.map(findItem).filter(it => it && !it.weekly);
+  if (!hit.length) return;
+  hit.forEach(it => { it.status = 'deleted'; put(itemField(it.id), it); });
+  if (ids.includes(editingId)) editingId = null;
+  commit();
+  toast(message, () => {
+    hit.forEach(it => { it.status = 'active'; put(itemField(it.id), it); });
+    commit();
+  });
+}
+function saveEdit(id, description, type, keepOpen) {
+  const it = findItem(id); if (!it) return;
+  description = description.trim();
+  if (description) it.description = description;
+  if (type !== undefined) { it.type = type; remember(it.list, it.description, type); }
+  put(itemField(id), it);
+  editingId = keepOpen ? id : null;
+  commit();
+}
+function setWeekly(row, on) {
+  const it = findItem(row.dataset.id); if (!it) return;
+  it.weekly = on;
+  if (on) it.complete = false;
+  const newType = row.querySelector('.new-type').value;
+  saveEdit(it.id, row.querySelector('.edit-input').value,
+    newType.trim() ? normalizeType(newType, it.list) : undefined, true);
+  const sw = $('items').querySelector('.switch');
+  if (sw) sw.focus();
+}
+
+/* ---------- section order ---------- */
+function sectionOrder(listId) {
+  const d = docs.get(orderField(listId));
+  return d && Array.isArray(d.types) ? d.types : null;
+}
+/* `visible` is the new order of the sections on screen. Types that aren't on
+   screen right now (nothing of that type to buy) keep their saved slot, so
+   the store order survives a week when, say, nothing frozen is needed. */
+function saveOrder(listId, visible) {
+  const prev = sectionOrder(listId) || [];
+  const base = prev.concat(visible.filter(k => !prev.includes(k)));
+  const shown = new Set(visible);
+  let i = 0;
+  const next = base.map(k => shown.has(k) ? visible[i++] : k);
+  if (next.length === prev.length && next.every((k, j) => k === prev[j])) return;
+  put(orderField(listId), { list: listId, types: next });
+  commit();
+}
+function uncheckAll() {
+  const list = current(); if (!list) return;
+  const hit = itemsOf(list.id).filter(it => it.complete);
+  hit.forEach(it => { it.complete = false; put(itemField(it.id), it); });
+  commit();
+  toast(`Unchecked ${hit.length} ${hit.length === 1 ? 'item' : 'items'}`, () => {
+    hit.forEach(it => { it.complete = true; put(itemField(it.id), it); });
+    commit();
+  });
+}
+
+/* ---------- rendering ---------- */
+const ICON = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  repeat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>',
+  grip: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
+};
+
+function render() { renderNav(); renderOpen(); }
+
+function renderNav() {
+  const all = activeLists();
+  $('nav').innerHTML = all.map(l => {
+    const left = itemsOf(l.id).filter(isOpen).length;
+    return `<li><button type="button" data-list="${esc(l.id)}" aria-current="${l.id === currentId}">
+      <span class="name">${esc(l.name)}</span><span class="count" aria-label="${left} to do">${left || ''}</span>
+    </button></li>`;
+  }).join('');
+  const empty = $('sideEmpty');
+  empty.hidden = all.length > 0;
+  empty.textContent = everSynced || syncState !== 'idle' ? 'No lists yet. Name one above and press Enter.' : 'Loading your lists…';
+}
+
+function itemRow(it, listId) {
+  const d = esc(it.description);
+  if (it.id === editingId) {
+    const chips = allTypes(listId).map(t =>
+      `<button type="button" class="pill" data-act="type" data-type="${esc(t)}" aria-pressed="${t === it.type}">${esc(t)}</button>`).join('');
+    return `<li class="item editing" data-id="${esc(it.id)}">
+      <form class="edit-form">
+        <div class="edit-row">
+          <input class="field edit-input" value="${d}" aria-label="Item name" enterkeyhint="done" autocomplete="off">
+          <button class="btn">Save</button>
+          <button type="button" class="icon" data-act="cancel" aria-label="Cancel" title="Cancel">${ICON.x}</button>
+        </div>
+        <div class="types">
+          <span class="types-label">Type</span>${chips}
+          <button type="button" class="pill" data-act="type" data-type="" aria-pressed="${!it.type}">None</button>
+          <input class="field new-type" placeholder="New type" aria-label="New type" enterkeyhint="done" autocomplete="off" maxlength="40">
+        </div>
+        <button type="button" class="switch" role="switch" aria-checked="${!!it.weekly}" data-act="weekly">
+          <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+          <span class="switch-text">Weekly<span>Always stays on the list and can’t be checked off</span></span>
+        </button>
+      </form>
+    </li>`;
+  }
+  if (it.weekly) {
+    return `<li class="item weekly" data-id="${esc(it.id)}">
+    <button type="button" class="toggle" data-act="weekly-info" aria-disabled="true" title="Weekly item: always stays on the list">
+      <span class="box">${ICON.repeat}</span><span class="desc">${d}</span><span class="tag">Weekly</span>
+    </button>
+    <button type="button" class="icon" data-act="edit" aria-label="Edit ${d}" title="Rename, change type or turn off Weekly">${ICON.edit}</button>
+    <span class="icon-gap" aria-hidden="true"></span>
+  </li>`;
+  }
+  return `<li class="item${it.complete ? ' done' : ''}" data-id="${esc(it.id)}">
+    <button type="button" class="toggle" data-act="toggle" aria-pressed="${it.complete}">
+      <span class="box">${ICON.check}</span><span class="desc">${d}</span>
+    </button>
+    <button type="button" class="icon" data-act="edit" aria-label="Edit ${d}" title="Rename or change type">${ICON.edit}</button>
+    <button type="button" class="icon danger" data-act="delete" aria-label="Delete ${d}" title="Delete">${ICON.x}</button>
+  </li>`;
+}
+
+function renderOpen() {
+  if (drag && drag.active) return; // never rebuild the sections mid-drag; endDrag re-renders
+  const inSettings = view() === 'settings';
+  const list = inSettings ? null : current();
+  $('settings').hidden = !inSettings;
+  $('open').hidden = !list;
+  $('noList').hidden = !!list || inSettings;
+  if (inSettings) { document.title = 'Settings – Lists'; renderSyncInfo(); return; }
+  if (!list) { document.title = 'Lists'; return; }
+  document.title = list.name + ' – Lists';
+  if (document.activeElement !== $('title')) $('title').value = list.name;
+
+  const items = itemsOf(list.id);
+  const todo = items.filter(isOpen);
+  const done = items.filter(it => !isOpen(it)).sort((a, b) => (b.updated || 0) - (a.updated || 0));
+  let html = '';
+
+  if (!items.length) {
+    html = `<div class="empty"><strong>Nothing on this list yet</strong>
+      Type above and press Enter. Add several at once with commas.
+      Items are sorted into types automatically; add <code>#type</code> to choose one yourself, like <code>batteries #hardware</code>.</div>`;
+  } else if (!todo.length) {
+    html = `<div class="empty"><strong>All done</strong>Everything on this list is checked off.</div>`;
+  }
+
+  // group open items by type. Sections the user has dragged into place come first, in
+  // that order; any others follow: untyped, then defaults in store order, then A–Z.
+  const groups = new Map();
+  todo.forEach(it => { const k = it.type || ''; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(it); });
+  const rank = Object.keys(DEFAULT_TYPES);
+  const order = sectionOrder(list.id);
+  const keys = [...groups.keys()].sort((a, b) => {
+    if (order) {
+      const ia = order.indexOf(a.toLowerCase()), ib = order.indexOf(b.toLowerCase());
+      if (ia >= 0 || ib >= 0) return ia < 0 ? 1 : ib < 0 ? -1 : ia - ib;
+    }
+    if (!a || !b) return a ? 1 : b ? -1 : 0;
+    const ra = rank.indexOf(a), rb = rank.indexOf(b);
+    if (ra !== rb) return (ra < 0 ? 99 : ra) - (rb < 0 ? 99 : rb);
+    return a.localeCompare(b);
+  });
+  const movable = keys.length > 1;
+  html += '<div class="groups" id="groups">';
+  keys.forEach((k, i) => {
+    const rows = groups.get(k);
+    const name = esc(k || 'No type');
+    const showHead = k || movable;
+    html += `<section class="group${k ? '' : ' plain'}" data-key="${esc(k.toLowerCase())}"${k ? ` style="--h:${hue(k)}"` : ''}>
+      ${showHead ? `<h2 class="group-head"${movable ? ' data-drag title="Drag to reorder sections"' : ''}>
+        <span class="gname">${name}</span><span class="n">${rows.length}</span><span class="spacer"></span>
+        ${movable ? `<button type="button" class="grip" data-grip aria-label="Move ${name} section, ${i + 1} of ${keys.length}. Use the up and down arrow keys.">${ICON.grip}</button>` : ''}
+      </h2>` : ''}
+      <ul class="items">${rows.map(it => itemRow(it, list.id)).join('')}</ul>
+    </section>`;
+  });
+  html += '</div>';
+
+  if (done.length) {
+    html += `<div class="done-head">
+      <button type="button" class="done-toggle" data-act="done-toggle" aria-expanded="${doneOpen}">${ICON.chev} Completed <span class="n">${done.length}</span></button>
+      <span class="spacer"></span>
+      <button type="button" class="link" data-act="uncheck-all">Uncheck all</button>
+      <button type="button" class="link danger" data-act="delete-done">Delete completed</button>
+    </div>`;
+    if (doneOpen) html += `<ul class="items standalone done-list">${done.map(it => itemRow(it, list.id)).join('')}</ul>`;
+  }
+
+  $('items').innerHTML = html;
+  renderSuggest();
+
+  if (editingId) {
+    const input = $('items').querySelector('.edit-input');
+    if (input && finePointer()) { input.focus(); input.select(); }
+  }
+}
+
+function renderSuggest() {
+  const list = current();
+  const box = $('suggest');
+  const q = $('addInput').value.split(/[,\n]/).pop().replace(/#.*$/, '').trim().toLowerCase();
+  let hits = [];
+  if (list && q) {
+    hits = itemsOf(list.id).filter(it => it.complete && it.description.toLowerCase().includes(q))
+      .sort((a, b) => a.description.toLowerCase().indexOf(q) - b.description.toLowerCase().indexOf(q)).slice(0, 6);
+  }
+  box.hidden = !hits.length;
+  box.innerHTML = hits.map(it => `<button type="button" class="pill" data-suggest="${esc(it.id)}">+ ${esc(it.description)}</button>`).join('');
+}
+
+function flash(id) {
+  const row = [...document.querySelectorAll('.item')].find(el => el.dataset.id === id);
+  if (!row) return;
+  row.classList.add('flash');
+  row.scrollIntoView({ block: 'nearest' });
+}
+
+/* ---------- toast with undo ---------- */
+let toastTimer = null, toastUndo = null;
+function toast(message, undo) {
+  $('toastMsg').textContent = message;
+  toastUndo = undo || null;
+  $('toastUndo').hidden = !undo;
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 7000);
+}
+function hideToast() { $('toast').classList.remove('show'); toastUndo = null; }
+$('toastUndo').addEventListener('click', () => { const fn = toastUndo; hideToast(); if (fn) fn(); });
+
+/* ---------- events ---------- */
+$('newListForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('newListName').value.trim();
+  if (!name) { $('newListName').focus(); return; }
+  $('newListName').value = '';
+  createList(name);
+});
+$('nav').addEventListener('click', e => {
+  const b = e.target.closest('[data-list]');
+  if (b) openList(b.dataset.list);
+});
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => openList(null)));
+$('title').addEventListener('change', e => renameList(e.target.value));
+$('title').addEventListener('keydown', e => {
+  if (e.key === 'Enter') e.target.blur();
+  if (e.key === 'Escape') { const l = current(); if (l) e.target.value = l.name; e.target.blur(); }
+});
+$('deleteList').addEventListener('click', deleteList);
+
+$('addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const input = $('addInput');
+  const text = input.value;
+  input.value = '';
+  if (text.trim()) addFromText(text); else renderSuggest();
+  input.focus();
+});
+$('addInput').addEventListener('input', renderSuggest);
+$('addInput').addEventListener('paste', e => {
+  const text = (e.clipboardData || window.clipboardData).getData('text');
+  if (text && /\n/.test(text.trim())) { e.preventDefault(); addFromText(text); } // pasted multi-line list
+});
+$('suggest').addEventListener('click', e => {
+  const b = e.target.closest('[data-suggest]');
+  if (!b) return;
+  const input = $('addInput');
+  const parts = input.value.split(',');
+  parts.pop();
+  input.value = parts.length ? parts.join(',') + ', ' : '';
+  const it = findItem(b.dataset.suggest);
+  if (it) { it.complete = false; put(itemField(it.id), it); commit(); flash(it.id); }
+  input.focus();
+});
+
+$('items').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const row = b.closest('.item');
+  const id = row ? row.dataset.id : null;
+  const list = current();
+  switch (b.dataset.act) {
+    case 'toggle': toggleItem(id); break;
+    case 'edit': editingId = id; renderOpen(); break;
+    case 'cancel': editingId = null; renderOpen(); break;
+    case 'delete': { const it = findItem(id); if (it) deleteItems([id], `Deleted “${it.description}”`); break; }
+    case 'weekly': setWeekly(row, b.getAttribute('aria-checked') !== 'true'); break;
+    case 'weekly-info': toast('Weekly items always stay on the list. Edit one to turn Weekly off.'); break;
+    case 'type': saveEdit(id, row.querySelector('.edit-input').value, b.dataset.type); break;
+    case 'done-toggle': doneOpen = !doneOpen; renderOpen(); break;
+    case 'uncheck-all': uncheckAll(); break;
+    case 'delete-done': {
+      const ids = itemsOf(list.id).filter(it => it.complete).map(it => it.id);
+      deleteItems(ids, `Deleted ${ids.length} completed ${ids.length === 1 ? 'item' : 'items'}`);
+      break;
+    }
+  }
+});
+$('items').addEventListener('submit', e => {
+  const form = e.target.closest('.edit-form');
+  if (!form) return;
+  e.preventDefault();
+  const row = form.closest('.item');
+  const newType = form.querySelector('.new-type').value;
+  saveEdit(row.dataset.id, form.querySelector('.edit-input').value,
+    newType.trim() ? normalizeType(newType, currentId) : undefined);
+});
+$('items').addEventListener('keydown', e => {
+  const grip = e.target.closest && e.target.closest('[data-grip]');
+  if (grip && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+    e.preventDefault();
+    moveSection(grip.closest('.group'), e.key === 'ArrowUp' ? -1 : 1);
+    return;
+  }
+  if (e.key === 'Escape' && editingId) { editingId = null; renderOpen(); $('addInput').focus(); }
+});
+
+/* ---------- reorder sections by dragging their title ----------
+   Mouse/pen: press on a section title and move. Touch: press and hold the
+   title for a moment (so ordinary scrolling still works), or drag the ⠿ grip
+   straight away. While dragging, every section folds to its title. */
+let drag = null;
+
+$('items').addEventListener('pointerdown', e => {
+  const head = e.target.closest('.group-head[data-drag]');
+  if (!head || drag || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const onGrip = !!e.target.closest('[data-grip]');
+  drag = {
+    pointerId: e.pointerId, section: head.closest('.group'), head,
+    startX: e.clientX, startY: e.clientY, y: e.clientY,
+    immediate: e.pointerType !== 'touch' || onGrip, active: false, timer: null, raf: 0
+  };
+  if (!drag.immediate) drag.timer = setTimeout(() => { if (drag && !drag.active) beginDrag(); }, 280);
+});
+window.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.pointerId) return;
+  drag.y = e.clientY;
+  if (drag.active) { e.preventDefault(); updateDrag(); return; }
+  const moved = Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY);
+  if (drag.immediate) { if (moved > 5) beginDrag(); }
+  else if (moved > 10) { clearTimeout(drag.timer); drag = null; } // they're scrolling
+});
+window.addEventListener('pointerup', e => { if (drag && e.pointerId === drag.pointerId) endDrag(); });
+window.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.pointerId) endDrag(); });
+document.addEventListener('touchmove', e => { if (drag && drag.active) e.preventDefault(); }, { passive: false });
+$('items').addEventListener('contextmenu', e => { if (drag && e.target.closest('.group-head')) e.preventDefault(); });
+
+function beginDrag() {
+  const d = drag;
+  clearTimeout(d.timer);
+  const groupsEl = $('groups');
+  if (!d.section.isConnected || !groupsEl) { drag = null; return; }
+  d.grab = Math.max(0, Math.min(d.startY - d.head.getBoundingClientRect().top, d.head.offsetHeight));
+  document.body.classList.add('reordering');
+  const sy = window.scrollY;
+  d.items = [...groupsEl.children].map(el => {
+    const r = el.getBoundingClientRect();
+    return { el, key: el.dataset.key, top: r.top + sy, h: r.height }; // page coordinates
+  });
+  d.idx = d.target = d.items.findIndex(it => it.el === d.section);
+  d.gap = d.items.length > 1 ? d.items[1].top - d.items[0].top - d.items[0].h : 0;
+  // the sections just folded up: scroll so the grabbed title is back under the finger
+  window.scrollTo(0, d.items[d.idx].top - (d.y - d.grab));
+  d.active = true;
+  d.section.classList.add('lifted');
+  d.items.forEach(it => { if (it.el !== d.section) it.el.classList.add('shifting'); });
+  try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) { /* ignore */ }
+  updateDrag();
+  d.raf = requestAnimationFrame(autoScroll);
+}
+
+function updateDrag() {
+  const d = drag, me = d.items[d.idx];
+  const first = d.items[0], last = d.items[d.items.length - 1];
+  const top = Math.max(first.top - 12, Math.min(last.top + last.h - me.h + 12, d.y - d.grab + window.scrollY));
+  me.el.style.transform = `translateY(${top - me.top}px)`;
+  const centre = top + me.h / 2;
+  let target = 0;
+  d.items.forEach((it, j) => { if (j !== d.idx && it.top + it.h / 2 < centre) target++; });
+  d.target = target;
+  const shift = me.h + d.gap;
+  d.items.forEach((it, j) => {
+    if (j === d.idx) return;
+    const t = j > d.idx && j <= target ? -shift : j < d.idx && j >= target ? shift : 0;
+    it.el.style.transform = t ? `translateY(${t}px)` : '';
+  });
+}
+
+function autoScroll() {
+  const d = drag;
+  if (!d || !d.active) return;
+  const wrap = document.querySelector('.add-wrap');
+  const topEdge = (wrap ? Math.max(0, wrap.getBoundingClientRect().bottom) : 0) + 24;
+  const bottomEdge = window.innerHeight - 56;
+  let v = 0;
+  if (d.y < topEdge) v = -Math.min(18, (topEdge - d.y) / 3 + 2);
+  else if (d.y > bottomEdge) v = Math.min(18, (d.y - bottomEdge) / 3 + 2);
+  if (v) {
+    const before = window.scrollY;
+    window.scrollBy(0, v);
+    if (window.scrollY !== before) updateDrag();
+  }
+  d.raf = requestAnimationFrame(autoScroll);
+}
+
+function endDrag() {
+  const d = drag;
+  drag = null;
+  if (!d) return;
+  clearTimeout(d.timer);
+  if (!d.active) return;
+  cancelAnimationFrame(d.raf);
+  document.body.classList.remove('reordering');
+  const movedKey = d.items[d.idx].key;
+  const keepAt = d.y - d.grab;
+  const keys = d.items.map(it => it.key);
+  keys.splice(d.target, 0, keys.splice(d.idx, 1)[0]);
+  const list = current();
+  if (list && d.target !== d.idx) saveOrder(list.id, keys); else renderOpen();
+  // sections unfold again: keep the one just dropped where the finger let go
+  const el = [...document.querySelectorAll('#groups > .group')].find(g => g.dataset.key === movedKey);
+  if (el) window.scrollBy(0, el.getBoundingClientRect().top - keepAt);
+}
+
+function moveSection(section, dir) {
+  const list = current();
+  if (!list || !section) return;
+  const keys = [...$('groups').children].map(el => el.dataset.key);
+  const key = section.dataset.key;
+  const i = keys.indexOf(key), j = i + dir;
+  if (j < 0 || j >= keys.length) return;
+  [keys[i], keys[j]] = [keys[j], keys[i]];
+  saveOrder(list.id, keys);
+  const el = [...$('groups').children].find(g => g.dataset.key === key);
+  if (el) { el.querySelector('[data-grip]').focus(); el.scrollIntoView({ block: 'nearest' }); }
+}
+
+/* ---------- themes (per device) ---------- */
+const THEMES = [
+  { id: 'auto', name: 'Auto', note: 'Garden by day, Night garden when your device is in dark mode' },
+  { id: 'garden', name: 'Garden', note: 'The original: fresh greens, sunny checkmarks' },
+  { id: 'night', name: 'Night garden', note: 'Garden after dark' },
+  { id: 'citrus', name: 'Citrus', note: 'Warm cream with orange and lime' },
+  { id: 'ocean', name: 'Ocean', note: 'Cool blues with a coral pop' },
+  { id: 'berry', name: 'Berry', note: 'Deep plum, pink and gold' },
+  { id: 'paper', name: 'Paper', note: 'Sepia notebook with serif headings' },
+  { id: 'terminal', name: 'Terminal', note: 'Green phosphor on black, all monospace' },
+  { id: 'contrast', name: 'High contrast', note: 'Black on white, strongest legibility' }
+];
+const themeMetas = [...document.querySelectorAll('meta[name="theme-color"]')].map(m => ({ m, content: m.content }));
+function savedTheme() {
+  const t = Local.read(LS.theme, 'auto');
+  return THEMES.some(x => x.id === t) ? t : 'auto';
+}
+function applyTheme(id) {
+  const root = document.documentElement;
+  if (id === 'auto') {
+    delete root.dataset.theme;
+    themeMetas.forEach(({ m, content }) => { m.content = content; });
+  } else {
+    root.dataset.theme = id;
+    const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+    themeMetas.forEach(({ m }) => { m.content = bg; });
+  }
+}
+function renderThemes() {
+  const cur = savedTheme();
+  $('themes').innerHTML = THEMES.map(t =>
+    `<button type="button" class="swatch" data-theme="${t.id}" data-pick="${t.id}" aria-pressed="${t.id === cur}">
+      <span class="sw-prev" aria-hidden="true"><span class="sw-dot"></span><span class="sw-lines"><i></i><i></i></span><span class="sw-chip"></span></span>
+      <span class="sw-name">${esc(t.name)}</span><span class="sw-note">${esc(t.note)}</span>
+    </button>`).join('');
+}
+$('themes').addEventListener('click', e => {
+  const b = e.target.closest('[data-pick]');
+  if (!b) return;
+  const id = b.dataset.pick;
+  Local.write(LS.theme, id);
+  applyTheme(id);
+  renderThemes();
+  $('themes').querySelector(`[data-pick="${id}"]`).focus();
+});
+applyTheme(savedTheme());
+
+/* settings and setup */
+function openSettings() {
+  currentId = null; editingId = null;
+  document.body.dataset.view = 'settings';
+  $('credUrl').value = creds ? creds.url : '';
+  $('credToken').value = creds ? creds.token : '';
+  $('credError').hidden = true;
+  renderThemes();
+  render();
+  window.scrollTo(0, 0);
+}
+$('openSettings').addEventListener('click', openSettings);
+$('bannerAction').addEventListener('click', openSettings);
+$('syncNow').addEventListener('click', () => { sync(); });
+$('setupForm').addEventListener('submit', e => { e.preventDefault(); connect($('setupUrl'), $('setupToken'), $('setupError'), $('setupBtn')); });
+$('credForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const url = normalizeUrl($('credUrl').value);
+  if (creds && url && url !== creds.url && dirty.size &&
+      !confirm(`${dirty.size} unsynced change(s) on this device will be lost if you switch databases. Continue?`)) return;
+  connect($('credUrl'), $('credToken'), $('credError'), $('credBtn'));
+});
+$('disconnect').addEventListener('click', () => {
+  if (dirty.size && !confirm(`${dirty.size} unsynced change(s) on this device will be lost. Disconnect anyway?`)) return;
+  creds = null;
+  Local.remove(LS.creds);
+  clearLocalData();
+  showSetup();
+});
+wirePaste($('setupUrl'), $('setupToken'));
+wirePaste($('credUrl'), $('credToken'));
+
+// Pick up other people's changes as soon as the app is looked at again.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') sync(); else clearTimeout(pollTimer);
+});
+window.addEventListener('online', () => sync());
+
+/* ---------- start ---------- */
+creds = Local.read(LS.creds, null);
+if (creds && creds.url && creds.token) boot(); else { creds = null; showSetup(); }
+})();
+</script>
+</body>
+</html>
