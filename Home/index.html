@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kristin Kellerman — Web Apps</title>
+  <meta name="description" content="A growing collection of small, useful web apps hosted on Cloudflare by Kristin Kellerman." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN (Zero build step required for Cloudflare Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Prevent theme flash on page load -->
+  <script>
+    (function () {
+      try {
+        const stored = localStorage.getItem('kk-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {
+        // Fallback silently if localStorage is unavailable
+      }
+    })();
+  </script>
+
+  <!-- Minimal custom utilities for dot-grid background texture -->
+  <style>
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(120, 113, 108, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark .bg-dot-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-[#FAFAF9] dark:bg-[#0B0F17] text-stone-900 dark:text-slate-100 antialiased selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:text-indigo-300 transition-colors duration-300 relative overflow-x-hidden">
+
+  <!-- Subtle Dot-Grid Texture & Ambient Radial Gradients -->
+  <div class="fixed inset-0 -z-10 pointer-events-none bg-dot-grid" aria-hidden="true"></div>
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[48rem] h-[28rem] rounded-full bg-gradient-to-tr from-emerald-400/10 via-indigo-400/10 to-amber-300/10 dark:from-emerald-500/10 dark:via-indigo-500/15 dark:to-amber-500/10 blur-3xl"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="w-full max-w-5xl mx-auto px-5 sm:px-8 pt-6 pb-4">
+    <nav class="flex items-center justify-between" aria-label="Primary navigation">
+      <!-- Minimalist Monogram Logo -->
+      <a href="#" class="group inline-flex items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0F17]">
+        <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-stone-900 dark:bg-white text-stone-50 dark:text-slate-950 font-display font-bold text-sm tracking-tight shadow-sm group-hover:scale-105 transition-transform duration-200">
+          KK
+        </span>
+        <span class="hidden sm:inline-block font-display font-semibold text-sm text-stone-700 dark:text-slate-300 group-hover:text-stone-950 dark:group-hover:text-white transition-colors">
+          kristinkellerman.org
+        </span>
+      </a>
+
+      <!-- Right Controls: GitHub Link + Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="https://github.com/kineticsquid/CloudflareApps"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-stone-600 dark:text-slate-300 bg-white/80 dark:bg-slate-900/70 border border-stone-200/80 dark:border-slate-800 hover:text-stone-950 dark:hover:text-white hover:border-stone-300 dark:hover:border-slate-700 shadow-sm backdrop-blur-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          aria-label="View CloudflareApps repository on GitHub"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span class="hidden sm:inline">GitHub</span>
+        </a>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-xl text-stone-600 dark:text-slate-300 bg-white/80 dark:bg-slate-900/70 border border-stone-200/80 dark:border-slate-800 hover:text-stone-950 dark:hover:text-white hover:border-stone-300 dark:hover:border-slate-700 shadow-sm backdrop-blur-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          aria-label="Toggle dark mode"
+          title="Toggle color theme"
+        >
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg class="hidden dark:block w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg class="block dark:hidden w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 pt-8 sm:pt-14 pb-16">
+    <!-- Hero Section -->
+    <section class="max-w-2xl mb-10 sm:mb-12">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-900/80 border border-stone-200/80 dark:border-slate-800 shadow-sm mb-5">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span class="font-mono text-xs font-medium text-stone-600 dark:text-slate-300">kristinkellerman.org</span>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-stone-900 dark:text-white mb-4">
+        Kristin Kellerman
+      </h1>
+
+      <p class="text-base sm:text-lg text-stone-600 dark:text-slate-400 leading-relaxed">
+        A growing collection of small, useful web apps.
+      </p>
+    </section>
+
+    <!-- Filter & Search Controls (Dynamically Populated) -->
+    <section aria-label="Filter applications" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <!-- Category Pills -->
+      <div id="category-filters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="App categories">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Subtle Search Input -->
+      <div class="relative w-full sm:w-64">
+        <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400 dark:text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.65 5.65a7.5 7.5 0 0011 11z" />
+        </svg>
+        <input
+          id="app-search"
+          type="search"
+          placeholder="Filter apps..."
+          autocomplete="off"
+          aria-label="Filter apps by name or description"
+          class="w-full pl-10 pr-4 py-2 rounded-xl text-sm bg-white/90 dark:bg-slate-900/75 border border-stone-200/80 dark:border-slate-800 text-stone-900 dark:text-slate-100 placeholder:text-stone-400 dark:placeholder:text-slate-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/60 transition-all"
+        />
+      </div>
+    </section>
+
+    <!-- App Directory Grid -->
+    <section aria-label="Web applications">
+      <div id="app-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <!-- App cards injected via JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="empty-state" class="hidden text-center py-14 px-6 rounded-2xl border border-dashed border-stone-300 dark:border-slate-800 bg-white/50 dark:bg-slate-900/40">
+        <p class="text-stone-600 dark:text-slate-400 text-sm mb-3">No apps match your current filter.</p>
+        <button
+          id="reset-filters"
+          type="button"
+          class="inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs font-medium bg-stone-900 dark:bg-white text-white dark:text-slate-950 hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
+          Reset filters
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="w-full max-w-5xl mx-auto px-5 sm:px-8 py-8 border-t border-stone-200/70 dark:border-slate-800/80">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-stone-500 dark:text-slate-400">
+      <p>&copy; <span id="current-year"></span> Kristin Kellerman</p>
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500/80" aria-hidden="true"></span>
+          Hosted on Cloudflare
+        </span>
+        <span class="text-stone-300 dark:text-slate-700" aria-hidden="true">&middot;</span>
+        <a
+          href="https://github.com/kineticsquid/CloudflareApps"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-stone-900 dark:hover:text-white underline decoration-stone-300 dark:decoration-slate-700 underline-offset-4 transition-colors"
+        >
+          Source on GitHub
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Data-Driven App Directory & Theme Script -->
+  <script>
+    /**
+     * =========================================================================
+     * APP DIRECTORY CONFIGURATION
+     * -------------------------------------------------------------------------
+     * To add a new app, simply append a new object to the `APPS` array below.
+     * Categories, filter pills, and cards are generated automatically.
+     *
+     * Supported `accent` values:
+     *   'emerald' | 'indigo' | 'amber' | 'rose' | 'sky' | 'violet'
+     * =========================================================================
+     */
+    const APPS = [
+      {
+        name: 'Lists',
+        url: 'https://lists.kristinkellerman.org',
+        description: 'Keep track of tasks, checklists, and everyday notes in one clean place.',
+        category: 'Productivity',
+        accent: 'emerald',
+        icon: `
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+            <rect x="9" y="3" width="6" height="4" rx="1" stroke-linecap="round" stroke-linejoin="round" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l1.5 1.5L13 11m-4 5h6" />
+          </svg>
+        `,
+      },
+      {
+        name: 'Atlas',
+        url: 'https://atlas.kristinkellerman.org',
+        description: 'Explore maps, places, and geographic views.',
+        category: 'Explore',
+        accent: 'indigo',
+        icon: `
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke-linecap="round" stroke-linejoin="round" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 000 18M12 3a14.5 14.5 0 010 18" />
+          </svg>
+        `,
+      },
+      {
+        name: 'Sudoku',
+        url: 'https://sudoku.kristinkellerman.org',
+        description: 'Classic number puzzles for a focused mental break.',
+        category: 'Games',
+        accent: 'amber',
+        icon: `
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v18M15 3v18M3 9h18M3 15h18" />
+          </svg>
+        `,
+      },
+    ];
+
+    /**
+     * Accent color token map so Tailwind classes are statically discoverable
+     * and every card gets cohesive badge, border, and hover highlights.
+     */
+    const ACCENT_STYLES = {
+      emerald: {
+        badge: 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 ring-1 ring-emerald-500/20',
+        hoverBorder: 'hover:border-emerald-400/70 dark:hover:border-emerald-500/50',
+        arrowHover: 'group-hover:text-emerald-600 dark:group-hover:text-emerald-400',
+      },
+      indigo: {
+        badge: 'bg-indigo-500/10 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 ring-1 ring-indigo-500/20',
+        hoverBorder: 'hover:border-indigo-400/70 dark:hover:border-indigo-500/50',
+        arrowHover: 'group-hover:text-indigo-600 dark:group-hover:text-indigo-400',
+      },
+      amber: {
+        badge: 'bg-amber-500/10 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300 ring-1 ring-amber-500/20',
+        hoverBorder: 'hover:border-amber-400/70 dark:hover:border-amber-500/50',
+        arrowHover: 'group-hover:text-amber-600 dark:group-hover:text-amber-400',
+      },
+      rose: {
+        badge: 'bg-rose-500/10 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300 ring-1 ring-rose-500/20',
+        hoverBorder: 'hover:border-rose-400/70 dark:hover:border-rose-500/50',
+        arrowHover: 'group-hover:text-rose-600 dark:group-hover:text-rose-400',
+      },
+      sky: {
+        badge: 'bg-sky-500/10 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300 ring-1 ring-sky-500/20',
+        hoverBorder: 'hover:border-sky-400/70 dark:hover:border-sky-500/50',
+        arrowHover: 'group-hover:text-sky-600 dark:group-hover:text-sky-400',
+      },
+      violet: {
+        badge: 'bg-violet-500/10 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300 ring-1 ring-violet-500/20',
+        hoverBorder: 'hover:border-violet-400/70 dark:hover:border-violet-500/50',
+        arrowHover: 'group-hover:text-violet-600 dark:group-hover:text-violet-400',
+      },
+    };
+
+    // Application State
+    let activeCategory = 'All';
+    let searchQuery = '';
+
+    // DOM Elements
+    const gridEl = document.getElementById('app-grid');
+    const filtersEl = document.getElementById('category-filters');
+    const searchInputEl = document.getElementById('app-search');
+    const emptyStateEl = document.getElementById('empty-state');
+    const resetBtnEl = document.getElementById('reset-filters');
+    const themeToggleEl = document.getElementById('theme-toggle');
+    const yearEl = document.getElementById('current-year');
+
+    /**
+     * Extract clean display hostname from a URL (e.g., "lists.kristinkellerman.org").
+     */
+    function getHostname(url) {
+      try {
+        return new URL(url).hostname;
+      } catch (e) {
+        return url.replace(/^https?:\/\//, '');
+      }
+    }
+
+    /**
+     * Render dynamic category filter pills derived from the APPS array.
+     */
+    function renderCategoryFilters() {
+      const categories = ['All', ...new Set(APPS.map((app) => app.category))];
+
+      filtersEl.innerHTML = categories
+        .map((category) => {
+          const isActive = category === activeCategory;
+          const activeClasses = isActive
+            ? 'bg-stone-900 dark:bg-white text-white dark:text-slate-950 border-stone-900 dark:border-white shadow-sm'
+            : 'bg-white/80 dark:bg-slate-900/70 text-stone-600 dark:text-slate-300 border-stone-200/80 dark:border-slate-800 hover:text-stone-950 dark:hover:text-white hover:border-stone-300 dark:hover:border-slate-700';
+
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              data-category="${category}"
+              class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${activeClasses}"
+            >
+              ${category}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Render the filtered app cards plus the subtle "More apps coming soon" card.
+     */
+    function renderApps() {
+      const query = searchQuery.trim().toLowerCase();
+
+      const filtered = APPS.filter((app) => {
+        const matchesCategory = activeCategory === 'All' || app.category === activeCategory;
+        const matchesSearch =
+          !query ||
+          app.name.toLowerCase().includes(query) ||
+          app.description.toLowerCase().includes(query) ||
+          app.category.toLowerCase().includes(query) ||
+          getHostname(app.url).toLowerCase().includes(query);
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+
+      const cardsHtml = filtered
+        .map((app) => {
+          const accent = ACCENT_STYLES[app.accent] || ACCENT_STYLES.indigo;
+          const host = getHostname(app.url);
+
+          return `
+            <a
+              href="${app.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group relative flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-stone-200/80 dark:border-slate-800/90 shadow-sm hover:shadow-md dark:hover:shadow-black/30 hover:-translate-y-1 transition-all duration-200 backdrop-blur-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${accent.hoverBorder}"
+            >
+              <div>
+                <!-- Card Top Row: Icon Badge + External Arrow -->
+                <div class="flex items-start justify-between gap-4 mb-5">
+                  <div class="flex items-center justify-center w-12 h-12 rounded-xl ${accent.badge} transition-transform duration-200 group-hover:scale-105">
+                    ${app.icon}
+                  </div>
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-stone-400 dark:text-slate-500 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${accent.arrowHover}" aria-hidden="true">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                    </svg>
+                  </span>
+                </div>
+
+                <!-- Title & Category Tag -->
+                <div class="flex items-center gap-2.5 mb-2">
+                  <h2 class="font-display text-lg font-bold text-stone-900 dark:text-white tracking-tight">
+                    ${app.name}
+                  </h2>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-stone-100 dark:bg-slate-800 text-stone-600 dark:text-slate-300">
+                    ${app.category}
+                  </span>
+                </div>
+
+                <!-- Description -->
+                <p class="text-sm text-stone-600 dark:text-slate-400 leading-relaxed mb-6">
+                  ${app.description}
+                </p>
+              </div>
+
+              <!-- Subdomain Footer -->
+              <div class="pt-3.5 border-t border-stone-100 dark:border-slate-800/80 flex items-center justify-between">
+                <span class="font-mono text-xs text-stone-500 dark:text-slate-400 group-hover:text-stone-800 dark:group-hover:text-slate-200 transition-colors truncate">
+                  ${host}
+                </span>
+              </div>
+            </a>
+          `;
+        })
+        .join('');
+
+      // Subtle dashed placeholder card to visually balance the grid & link to GitHub
+      const comingSoonCardHtml =
+        activeCategory === 'All' && !query
+          ? `
+            <a
+              href="https://github.com/kineticsquid/CloudflareApps"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex flex-col items-center justify-center text-center p-6 min-h-[220px] rounded-2xl border border-dashed border-stone-300/90 dark:border-slate-800 bg-stone-50/40 dark:bg-slate-900/30 hover:bg-white/70 dark:hover:bg-slate-900/60 hover:border-stone-400 dark:hover:border-slate-700 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            >
+              <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-stone-200/60 dark:bg-slate-800/80 text-stone-500 dark:text-slate-400 group-hover:text-stone-900 dark:group-hover:text-white mb-3 transition-colors">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+              </div>
+              <p class="font-display text-sm font-semibold text-stone-700 dark:text-slate-300 mb-1">
+                More apps coming soon
+              </p>
+              <p class="text-xs text-stone-500 dark:text-slate-500 max-w-[200px]">
+                Follow along or browse the source on GitHub
+              </p>
+            </a>
+          `
+          : '';
+
+      gridEl.innerHTML = cardsHtml + comingSoonCardHtml;
+    }
+
+    /**
+     * Event Listeners
+     */
+    filtersEl.addEventListener('click', (event) => {
+      const btn = event.target.closest('button[data-category]');
+      if (!btn) return;
+      activeCategory = btn.dataset.category;
+      renderCategoryFilters();
+      renderApps();
+    });
+
+    searchInputEl.addEventListener('input', (event) => {
+      searchQuery = event.target.value;
+      renderApps();
+    });
+
+    resetBtnEl.addEventListener('click', () => {
+      activeCategory = 'All';
+      searchQuery = '';
+      searchInputEl.value = '';
+      renderCategoryFilters();
+      renderApps();
+    });
+
+    themeToggleEl.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('kk-theme', isDark ? 'dark' : 'light');
+      } catch (e) {
+        // Ignore storage errors in private browsing modes
+      }
+    });
+
+    // Initialize Page
+    yearEl.textContent = new Date().getFullYear();
+    renderCategoryFilters();
+    renderApps();
+  </script>
+</body>
+</html>

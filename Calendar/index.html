@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Days</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Days">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F3F7F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1613" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>
+/* apply the saved theme before first paint so there is no flash */
+try { var t = JSON.parse(localStorage.getItem('days:theme')); if (t && t !== 'auto') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ---------- themes (same set as Lists) ----------
+   Every theme sets every colour, so a preview swatch (which carries its own
+   data-theme attribute) never borrows colours from the page's theme. */
+:root, [data-theme] {
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+:root, [data-theme="garden"], [data-theme="auto"] {
+  color-scheme: light;
+  --bg: #F3F7F3; --surface: #FFFFFF; --ink: #16231C; --muted: #5F7067; --line: #D9E2DB;
+  --accent: #1E6E4C; --accent-ink: #FFFFFF; --accent-soft: #DCEFE4;
+  --mark: #F0B429; --mark-ink: #16231C; --danger: #B3372B;
+  --tab-s: 55%; --tab-l: 42%;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]), [data-theme="auto"] {
+    color-scheme: dark;
+    --bg: #0F1613; --surface: #18221D; --ink: #E6EEE9; --muted: #93A49A; --line: #2A3830;
+    --accent: #5CC694; --accent-ink: #0B1510; --accent-soft: #1F3A2D;
+    --mark: #F0B429; --mark-ink: #16231C; --danger: #F08A7E;
+    --tab-s: 55%; --tab-l: 62%;
+  }
+}
+[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #0F1613; --surface: #18221D; --ink: #E6EEE9; --muted: #93A49A; --line: #2A3830;
+  --accent: #5CC694; --accent-ink: #0B1510; --accent-soft: #1F3A2D;
+  --mark: #F0B429; --mark-ink: #16231C; --danger: #F08A7E;
+  --tab-s: 55%; --tab-l: 62%;
+}
+[data-theme="citrus"] {
+  color-scheme: light;
+  --bg: #FFF7EA; --surface: #FFFFFF; --ink: #2B1D0E; --muted: #7A6650; --line: #F0DFC4;
+  --accent: #C9420C; --accent-ink: #FFFFFF; --accent-soft: #FFE6CF;
+  --mark: #8CC63F; --mark-ink: #1B2A05; --danger: #B3261E;
+  --tab-s: 75%; --tab-l: 46%;
+}
+[data-theme="ocean"] {
+  color-scheme: light;
+  --bg: #EDF4F8; --surface: #FFFFFF; --ink: #0E2433; --muted: #547083; --line: #D2E1EA;
+  --accent: #0F5E86; --accent-ink: #FFFFFF; --accent-soft: #D5E9F4;
+  --mark: #FF7A59; --mark-ink: #3A1208; --danger: #B3372B;
+  --tab-s: 50%; --tab-l: 44%;
+}
+[data-theme="berry"] {
+  color-scheme: dark;
+  --bg: #1A1020; --surface: #251830; --ink: #F3E8F5; --muted: #B49BBE; --line: #3A2848;
+  --accent: #F072B6; --accent-ink: #2A0C1C; --accent-soft: #3D1F3C;
+  --mark: #FFD166; --mark-ink: #2A1E00; --danger: #FF8A80;
+  --tab-s: 70%; --tab-l: 68%;
+}
+[data-theme="paper"] {
+  color-scheme: light;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --bg: #F4EEE1; --surface: #FBF8F1; --ink: #2E2A24; --muted: #756A5A; --line: #E2D8C4;
+  --accent: #8C3B2A; --accent-ink: #FBF8F1; --accent-soft: #EFDCCF;
+  --mark: #5F7A3A; --mark-ink: #FBF8F1; --danger: #A12A1E;
+  --tab-s: 32%; --tab-l: 44%;
+}
+[data-theme="terminal"] {
+  color-scheme: dark;
+  --display: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+  --body: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+  --bg: #0A0D0A; --surface: #111711; --ink: #C8F7C5; --muted: #6F9B6C; --line: #213021;
+  --accent: #39FF88; --accent-ink: #031207; --accent-soft: #12301C;
+  --mark: #39FF88; --mark-ink: #031207; --danger: #FF6B61;
+  --tab-s: 90%; --tab-l: 60%;
+}
+[data-theme="contrast"] {
+  color-scheme: light;
+  --bg: #FFFFFF; --surface: #FFFFFF; --ink: #000000; --muted: #333333; --line: #3D3D3D;
+  --accent: #0033CC; --accent-ink: #FFFFFF; --accent-soft: #E3E9FF;
+  --mark: #000000; --mark-ink: #FFFFFF; --danger: #B00020;
+  --tab-s: 100%; --tab-l: 34%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100%;
+  background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.4 var(--body);
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg);
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+/* ---------- shared controls ---------- */
+.brand { font: 700 1.6rem/1 var(--display); letter-spacing: -0.02em; margin: 0; }
+.field {
+  width: 100%; min-width: 0; height: 48px; padding: 0 0.85rem;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; font-size: 1rem;
+}
+textarea.field { height: auto; min-height: 9rem; padding: 0.7rem 0.85rem; resize: vertical; font: 0.8125rem/1.4 ui-monospace, Menlo, Consolas, monospace; }
+.field::placeholder { color: var(--muted); }
+.field:focus { outline: none; border-color: var(--accent); }
+.field[aria-invalid="true"] { border-color: var(--danger); }
+.btn {
+  height: 48px; padding: 0 1.1rem; border-radius: 12px; font-weight: 600;
+  background: var(--accent); color: var(--accent-ink); white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+}
+.btn[disabled] { opacity: 0.55; cursor: default; }
+.btn.quiet { background: transparent; color: var(--accent); border: 1.5px solid var(--line); }
+.btn.quiet.danger { color: var(--danger); }
+.btn.wide { width: 100%; height: 54px; font-size: 1.0625rem; border-radius: 14px; }
+.icon {
+  width: 44px; height: 44px; flex: none; border-radius: 10px;
+  display: grid; place-items: center; color: var(--muted);
+}
+.icon:hover { background: var(--accent-soft); color: var(--ink); }
+.icon svg { width: 20px; height: 20px; }
+.link { color: var(--accent); font-weight: 500; min-height: 40px; padding: 0 0.35rem; border-radius: 8px; }
+.link:hover { text-decoration: underline; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem; margin-bottom: 1rem; }
+.card h3 { font: 700 1.125rem/1.2 var(--display); margin: 0 0 0.5rem; }
+.card p { margin: 0 0 0.9rem; color: var(--muted); }
+.card label { display: block; font-weight: 500; font-size: 0.9375rem; margin-bottom: 0.9rem; }
+.card label .field { display: block; margin-top: 0.3rem; font-weight: 400; }
+.card code { font: 0.875em ui-monospace, Menlo, Consolas, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 0 0.3rem; color: var(--ink); overflow-wrap: anywhere; }
+.opt { font-weight: 400; color: var(--muted); font-size: 0.875rem; }
+.hint { font-size: 0.875rem; }
+.error { color: var(--danger) !important; font-weight: 500; }
+.file-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin: -0.4rem 0 0.9rem; font-size: 0.875rem; color: var(--muted); }
+.file-row .btn { height: 38px; font-size: 0.875rem; }
+.steps { margin: 0 0 1rem; padding-left: 1.2rem; color: var(--muted); font-size: 0.9375rem; }
+.steps li { margin-bottom: 0.35rem; }
+
+/* ---------- setup ---------- */
+body[data-view="setup"] .app { display: none; }
+.setup { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 1.25rem; }
+.setup .card { width: 100%; max-width: 34rem; margin: 0; }
+.setup .brand { margin-bottom: 0.75rem; }
+
+/* ---------- main layout ---------- */
+.app { max-width: 1000px; margin: 0 auto; padding: 1rem 1.5rem 5rem; }
+.top { display: flex; align-items: center; gap: 0.75rem; min-height: 56px; margin-bottom: 0.75rem; }
+.status { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--muted); }
+.status span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
+.status[data-state="ok"] .dot { background: var(--accent); }
+.status[data-state="offline"] .dot { background: var(--mark); }
+.status[data-state="error"] .dot { background: var(--danger); }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.25rem; align-items: start; }
+.layout > .card { margin: 0; }
+body[data-view="settings"] .layout, body[data-view="main"] #settings { display: none; }
+.banner {
+  display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+  background: var(--surface); border: 1.5px solid var(--danger); border-radius: 12px;
+  padding: 0.6rem 0.85rem; margin: 0 0 1rem; font-size: 0.9375rem;
+}
+.banner[data-state="offline"] { border-color: var(--mark); }
+.banner span { flex: 1; min-width: 12rem; }
+
+/* ---------- calendar ---------- */
+.cal { padding: 1rem; }
+.cal-head { display: flex; align-items: center; gap: 0.25rem; margin-bottom: 0.6rem; }
+.cal-title { flex: 1; font: 700 clamp(1.35rem, 3.5vw, 1.75rem)/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 0 0.35rem; }
+.dow, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.dow span { text-align: center; font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; padding: 0.25rem 0; }
+.day {
+  position: relative; height: clamp(46px, 10vw, 64px); border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font-weight: 500; font-variant-numeric: tabular-nums; transition: background 0.1s;
+}
+.day:hover { background: var(--accent-soft); }
+.day.out { color: var(--muted); }
+.day.out .num { opacity: 0.6; }
+.day .num { line-height: 1; padding: 0.2rem 0.35rem; border-radius: 999px; }
+.day.today .num { box-shadow: 0 0 0 2px var(--mark); }
+.day.in { background: var(--accent-soft); }
+.day.first { background: var(--accent); color: var(--accent-ink); }
+.day.last:not(.first) { box-shadow: inset 0 0 0 2px var(--accent); }
+.dots { display: flex; gap: 3px; height: 5px; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--mark); }
+.day.first .dots i { background: currentColor; }
+.cal-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.6rem; font-size: 0.8125rem; color: var(--muted); min-height: 24px; }
+.legend { display: flex; align-items: center; gap: 0.4rem; }
+.legend i { width: 7px; height: 7px; border-radius: 50%; background: var(--mark); }
+
+/* ---------- form ---------- */
+.form .label { font-size: 0.8125rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+.start-big { font: 700 1.5rem/1.15 var(--display); letter-spacing: -0.015em; margin-bottom: 1.1rem; }
+.stepper { display: flex; gap: 0.4rem; margin-top: 0.3rem; }
+.stepper .field { margin: 0 !important; text-align: center; font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
+.stepper .field::-webkit-outer-spin-button, .stepper .field::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.stepper .btn { width: 48px; padding: 0; flex: none; font-size: 1.35rem; }
+.summary { color: var(--ink) !important; font-size: 0.9375rem; }
+.existing { margin: -0.3rem 0 1rem; padding: 0.7rem 0.8rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font-size: 0.875rem; }
+.existing strong { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+.existing ul { list-style: none; margin: 0; padding: 0; }
+.existing li { display: flex; gap: 0.5rem; padding: 0.15rem 0; }
+.existing li b { flex: none; width: 5.5rem; font-weight: 500; color: var(--muted); }
+.existing li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.existing .warn { color: var(--danger); font-weight: 500; margin-top: 0.35rem; }
+.done-note { margin: 0.8rem 0 0 !important; font-size: 0.9375rem; color: var(--ink) !important; }
+
+/* ---------- settings ---------- */
+.settings-head { display: flex; align-items: center; gap: 0.25rem; margin-bottom: 0.75rem; }
+.page-title { font: 700 clamp(1.6rem, 4.5vw, 2.25rem)/1 var(--display); letter-spacing: -0.025em; margin: 0; }
+#settings { max-width: 760px; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.4rem 1rem; margin: 0 0 1rem; font-size: 0.9375rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.copy { margin-left: 0.35rem; font-size: 0.875rem; min-height: 0; padding: 0 0.25rem; }
+
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.6rem; }
+.swatch {
+  position: relative; display: flex; flex-direction: column; gap: 0.3rem; padding: 0.55rem 0.55rem 0.65rem;
+  border-radius: 14px; text-align: left; background: var(--bg); color: var(--ink);
+  border: 1.5px solid var(--line); font-family: var(--body);
+}
+.swatch:hover { border-color: var(--accent); }
+.swatch[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.swatch[aria-pressed="true"] .sw-note { padding-right: 1.4rem; }
+.swatch[aria-pressed="true"]::after {
+  content: "✓"; position: absolute; bottom: 0.5rem; right: 0.5rem; width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; font: 700 0.75rem/1 system-ui, sans-serif;
+  background: var(--accent); color: var(--accent-ink);
+}
+.sw-prev {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; align-items: center;
+  height: 44px; padding: 0 0.45rem; margin-bottom: 0.2rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 9px;
+}
+.sw-prev i { height: 12px; border-radius: 4px; background: var(--line); }
+.sw-prev i.a { background: var(--accent); }
+.sw-prev i.s { background: var(--accent-soft); }
+.sw-prev i.m { background: var(--mark); }
+.sw-name { font: 700 0.95rem/1.15 var(--display); }
+.sw-note { font-size: 0.78rem; line-height: 1.3; color: var(--muted); }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 0; transform: translate(-50%, 150%);
+  margin-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; gap: 0.5rem; max-width: calc(100vw - 2rem);
+  background: var(--ink); color: var(--bg); border-radius: 14px; padding: 0.4rem 0.5rem 0.4rem 1rem;
+  transition: transform 0.2s ease; z-index: 20; visibility: hidden;
+}
+.toast.show { transform: translate(-50%, 0); visibility: visible; }
+.toast span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 0.25rem; }
+.toast button, .toast a { height: 36px; padding: 0 0.9rem; border-radius: 10px; font-weight: 600; flex: none; display: inline-flex; align-items: center; text-decoration: none; }
+.toast button { background: var(--mark); color: var(--mark-ink); }
+.toast a { color: var(--bg); border: 1.5px solid currentColor; opacity: 0.85; }
+.toast button:hover { filter: brightness(1.08); }
+
+@media (max-width: 799px) {
+  .app { padding: 0.5rem 0.75rem 5rem; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+  .cal { padding: 0.75rem 0.5rem; }
+  .dow, .grid { gap: 2px; }
+  .day { border-radius: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body data-view="main">
+
+<!-- ======================= first run ======================= -->
+<div class="setup" id="setup" hidden>
+  <form class="card" id="setupForm" autocomplete="off">
+    <h1 class="brand">Days</h1>
+    <p>Connect this device to a Google Calendar. You only do this once per device.</p>
+    <ol class="steps">
+      <li>In Google Calendar, open the calendar’s <b>Settings and sharing</b>.</li>
+      <li>Under <b>Share with specific people</b>, add your service account’s <code>client_email</code> with <b>Make changes to events</b>.</li>
+      <li>Copy the <b>Calendar ID</b> from <b>Integrate calendar</b>.</li>
+    </ol>
+    <label>Calendar ID
+      <input class="field" id="setupCal" placeholder="abc123…@group.calendar.google.com" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false">
+    </label>
+    <label>Service account key (JSON)
+      <textarea class="field" id="setupKey" placeholder='{ "type": "service_account", … }' autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+    </label>
+    <div class="file-row">
+      <button type="button" class="btn quiet" data-file="setupKey">Choose .json file</button>
+      <span>or paste the whole file above</span>
+    </div>
+    <p class="error" id="setupError" hidden></p>
+    <button class="btn" id="setupBtn">Connect</button>
+  </form>
+</div>
+
+<!-- ======================= app ======================= -->
+<div class="app" id="app">
+  <header class="top">
+    <h1 class="brand">Days</h1>
+    <span class="status" id="status" data-state="idle"><i class="dot"></i><span id="statusText">Connecting…</span></span>
+    <button class="icon" id="openSettings" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+    </button>
+  </header>
+
+  <div class="banner" id="banner" hidden>
+    <span id="bannerText"></span>
+    <button type="button" class="link" id="bannerRetry">Try again</button>
+    <button type="button" class="link" id="bannerSettings">Open settings</button>
+  </div>
+
+  <div class="layout">
+    <section class="card cal" aria-label="Pick a start date">
+      <div class="cal-head">
+        <h2 class="cal-title" id="monthTitle" aria-live="polite"></h2>
+        <button type="button" class="link" id="todayBtn">Today</button>
+        <button type="button" class="icon" id="prevMonth" aria-label="Previous month" title="Previous month">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="icon" id="nextMonth" aria-label="Next month" title="Next month">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="dow" id="dow" aria-hidden="true"></div>
+      <div class="grid" id="grid" role="group"></div>
+      <div class="cal-foot">
+        <span class="legend"><i></i> Already has events</span>
+        <span id="calLoading" hidden>Loading events…</span>
+      </div>
+    </section>
+
+    <form class="card form" id="form" autocomplete="off" novalidate>
+      <div class="label">Start</div>
+      <div class="start-big" id="startLabel"></div>
+      <label>Number of days
+        <div class="stepper">
+          <button type="button" class="btn quiet" id="minus" aria-label="One day fewer">−</button>
+          <input class="field" id="days" type="number" inputmode="numeric" min="1" max="366" step="1" value="7" required aria-describedby="summary">
+          <button type="button" class="btn quiet" id="plus" aria-label="One day more">+</button>
+        </div>
+      </label>
+      <label>Title <span class="opt">(optional)</span>
+        <input class="field" id="title" maxlength="200" placeholder="No title" enterkeyhint="done">
+      </label>
+      <p class="summary" id="summary"></p>
+      <div class="existing" id="existing" hidden></div>
+      <button class="btn wide" id="createBtn">Add to calendar</button>
+      <p class="error" id="formError" hidden></p>
+      <p class="done-note" id="doneNote" hidden></p>
+    </form>
+  </div>
+
+  <!-- ======================= settings ======================= -->
+  <section id="settings">
+    <div class="settings-head">
+      <button class="icon" id="closeSettings" aria-label="Back" title="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h2 class="page-title">Settings</h2>
+    </div>
+
+    <div class="card">
+      <h3>Appearance</h3>
+      <p>Your theme is saved on this device only.</p>
+      <div class="themes" id="themes"></div>
+    </div>
+
+    <form class="card" id="credForm" autocomplete="off">
+      <h3>Google Calendar connection</h3>
+      <dl class="facts">
+        <dt>Calendar</dt><dd id="factName">—</dd>
+        <dt>Calendar ID</dt><dd id="factId">—</dd>
+        <dt>Service account</dt><dd><span id="factEmail">—</span><button type="button" class="link copy" id="copyEmail">Copy</button></dd>
+      </dl>
+      <p>To use a different calendar or key, change them here. Leave the key box empty to keep the current key.</p>
+      <label>Calendar ID
+        <input class="field" id="credCal" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </label>
+      <label>Service account key (JSON) <span class="opt">(optional)</span>
+        <textarea class="field" id="credKey" placeholder="Leave empty to keep the current key" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+      </label>
+      <div class="file-row">
+        <button type="button" class="btn quiet" data-file="credKey">Choose .json file</button>
+      </div>
+      <p class="error" id="credError" hidden></p>
+      <button class="btn" id="credBtn">Save and reconnect</button>
+    </form>
+
+    <div class="card">
+      <h3>This device</h3>
+      <p>Disconnecting removes the calendar ID and service account key from this device. Events already added stay in Google Calendar.</p>
+      <button type="button" class="btn quiet danger" id="disconnect">Disconnect this device</button>
+    </div>
+  </section>
+</div>
+
+<input type="file" id="filePick" accept=".json,application/json" hidden>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastMsg"></span>
+  <a id="toastLink" target="_blank" rel="noopener" hidden>Open</a>
+  <button id="toastUndo" type="button" hidden>Undo</button>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   HOW IT WORKS
+
+   Stored on this device (browser storage):
+     days:creds  -> { calendarId, key: <service account JSON>, name }
+     days:theme  -> colour theme
+
+   Talking to Google, entirely from the browser:
+     1. Sign a short-lived JWT with the service account's private key
+        (Web Crypto, RS256) and trade it at the key's token_uri for an
+        access token (scope: calendar.events). Tokens last an hour and
+        are kept in memory only.
+     2. Calendar API v3: list events (for the dots on the calendar and the
+        "already on your calendar" note), insert one all-day event per day,
+        delete them again for Undo.
+
+   The calendar must be shared with the service account's client_email
+   with "Make changes to events" permission.
+   ===================================================================== */
+const LS = { creds: 'days:creds', theme: 'days:theme' };
+const SCOPE = 'https://www.googleapis.com/auth/calendar.events';
+const API = 'https://www.googleapis.com/calendar/v3';
+const MAX_DAYS = 366;
+const DEFAULT_DAYS = 7;
+
+const fallback = new Map();
+const Local = {
+  read(key, dflt) {
+    try { const raw = localStorage.getItem(key); if (raw != null) return JSON.parse(raw); } catch (e) { /* fall through */ }
+    return fallback.has(key) ? JSON.parse(fallback.get(key)) : dflt;
+  },
+  write(key, value) {
+    const raw = JSON.stringify(value);
+    fallback.set(key, raw);
+    try { localStorage.setItem(key, raw); } catch (e) { /* kept in memory only */ }
+  },
+  remove(key) { fallback.delete(key); try { localStorage.removeItem(key); } catch (e) { /* ignore */ } }
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const finePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- dates (always local calendar days, never UTC) ---------- */
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseYmd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const dayOnly = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const monthKey = (y, m) => { const d = new Date(y, m, 1); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; };
+const fmtShort = d => d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+const fmtLong = d => d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const fmtStart = d => d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'long', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' });
+function weekStart() { // 0 = Sunday … 6 = Saturday, from the device's locale
+  try {
+    const loc = new Intl.Locale(navigator.language || 'en-US');
+    const info = loc.getWeekInfo ? loc.getWeekInfo() : loc.weekInfo;
+    if (info && info.firstDay) return info.firstDay % 7;
+  } catch (e) { /* older browsers */ }
+  return 0;
+}
+const WEEK_START = weekStart();
+
+/* ---------- state ---------- */
+let creds = null;              // { calendarId, key, name }
+let view = 'main';
+const today = dayOnly(new Date());
+let start = today;
+let cursor = { y: today.getFullYear(), m: today.getMonth() };
+const months = new Map();      // 'YYYY-MM' -> { state: loading|ok|error, events, gen }
+let dayIndex = new Map();      // 'YYYY-MM-DD' -> Map(eventId -> title)
+let busy = false;
+
+/* =====================================================================
+   GOOGLE: service-account sign-in
+   ===================================================================== */
+function fail(kind, message, status) { const e = new Error(message || kind); e.kind = kind; e.status = status; return e; }
+
+const b64url = bytes => {
+  let s = '';
+  bytes.forEach(b => { s += String.fromCharCode(b); });
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+const b64urlText = text => b64url(new TextEncoder().encode(text));
+
+const keyCache = new Map();
+async function importKey(pem) {
+  if (keyCache.has(pem)) return keyCache.get(pem);
+  const body = pem.replace(/\\n/g, '\n').replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
+  let der;
+  try { der = Uint8Array.from(atob(body), c => c.charCodeAt(0)); }
+  catch (e) { throw fail('key', 'The private_key in that JSON isn’t valid.'); }
+  let key;
+  try {
+    key = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  } catch (e) { throw fail('key', 'The private_key in that JSON couldn’t be read. Paste the file exactly as downloaded.'); }
+  keyCache.set(pem, key);
+  return key;
+}
+
+async function signJwt(sa) {
+  const iat = Math.floor(Date.now() / 1000);
+  const head = b64urlText(JSON.stringify({ alg: 'RS256', typ: 'JWT', kid: sa.private_key_id }));
+  const claims = b64urlText(JSON.stringify({ iss: sa.client_email, scope: SCOPE, aud: sa.token_uri, iat, exp: iat + 3600 }));
+  const input = `${head}.${claims}`;
+  const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', await importKey(sa.private_key), new TextEncoder().encode(input));
+  return `${input}.${b64url(new Uint8Array(sig))}`;
+}
+
+let token = null, tokenPending = null;
+function getToken(c, force) {
+  const who = c.key.client_email + '|' + c.key.private_key_id;
+  if (!force && token && token.who === who && token.exp > Date.now() + 60000) return Promise.resolve(token.value);
+  if (tokenPending && tokenPending.who === who) return tokenPending.p;
+  const p = (async () => {
+    const assertion = await signJwt(c.key);
+    let res;
+    try {
+      res = await fetch(c.key.token_uri, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion })
+      });
+    } catch (e) { throw fail('offline'); }
+    let data = null;
+    try { data = await res.json(); } catch (e) { /* not JSON */ }
+    if (!res.ok || !data || !data.access_token) {
+      const desc = (data && (data.error_description || data.error)) || ('HTTP ' + res.status);
+      if (/iat|exp|short-lived|time/i.test(desc)) throw fail('key', 'Google rejected the sign-in because this device’s clock looks wrong. Set the date and time to automatic and try again.');
+      if (/invalid_grant|account not found|invalid_client|unauthorized_client/i.test(desc) || res.status === 400 || res.status === 401) {
+        throw fail('key', `Google rejected this service account key (${desc}). The key may have been deleted or disabled in Google Cloud.`);
+      }
+      throw fail('error', desc, res.status);
+    }
+    token = { who, value: data.access_token, exp: Date.now() + (data.expires_in || 3600) * 1000 };
+    return token.value;
+  })();
+  tokenPending = { who, p };
+  p.then(() => { tokenPending = null; }, () => { tokenPending = null; });
+  return p;
+}
+
+/* =====================================================================
+   GOOGLE: Calendar API
+   ===================================================================== */
+async function gapi(c, path, opts = {}, retried = false) {
+  const access = await getToken(c, retried);
+  let res;
+  try {
+    res = await fetch(API + path, {
+      method: opts.method || 'GET',
+      headers: Object.assign({ Authorization: 'Bearer ' + access }, opts.body ? { 'Content-Type': 'application/json' } : {}),
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    });
+  } catch (e) { throw fail('offline'); }
+  if (res.status === 401 && !retried) return gapi(c, path, opts, true);
+  if (res.status === 204) return null;
+  let data = null;
+  try { data = await res.json(); } catch (e) { /* empty or not JSON */ }
+  if (!res.ok) {
+    const err = (data && data.error) || {};
+    const reason = (err.errors && err.errors[0] && err.errors[0].reason) || err.status || '';
+    const msg = err.message || ('HTTP ' + res.status);
+    const kind =
+      res.status === 404 ? 'notfound' :
+      res.status === 410 ? 'gone' :
+      res.status === 429 || /rateLimit|quota/i.test(reason) ? 'rate' :
+      res.status === 403 ? 'forbidden' :
+      res.status === 401 ? 'key' : 'error';
+    throw fail(kind, msg, res.status);
+  }
+  return data;
+}
+const calPath = c => '/calendars/' + encodeURIComponent(c.calendarId);
+
+/* Retry rate-limit and server hiccups with backoff; everything else fails at once. */
+async function withRetry(fn) {
+  for (let attempt = 0; ; attempt++) {
+    try { return await fn(); }
+    catch (e) {
+      const retryable = e.kind === 'rate' || (e.kind === 'error' && e.status >= 500);
+      if (!retryable || attempt >= 4) throw e;
+      await sleep(800 * 2 ** attempt + Math.random() * 300);
+    }
+  }
+}
+
+function explain(e, c) {
+  const email = c && c.key ? c.key.client_email : 'the service account';
+  switch (e.kind) {
+    case 'offline': return 'Couldn’t reach Google. Check your connection.';
+    case 'key': return e.message;
+    case 'notfound': return `Calendar not found. Check the Calendar ID, and that the calendar is shared with ${email}.`;
+    case 'forbidden': return `${email} can see this calendar but isn’t allowed to add events. In the calendar’s sharing settings, give it “Make changes to events”.`;
+    case 'rate': return 'Google is limiting requests right now. Wait a minute and try again.';
+    default: return `Google returned an error: ${e.message}`;
+  }
+}
+
+/* =====================================================================
+   CREDENTIALS
+   ===================================================================== */
+function cleanCalendarId(raw) {
+  let s = raw.trim().replace(/^["']|["']$/g, '');
+  // a pasted embed/public URL: pull the src= or cid= parameter out of it
+  const m = s.match(/[?&](?:src|cid)=([^&#\s]+)/);
+  if (m) { try { s = decodeURIComponent(m[1]); } catch (e) { s = m[1]; } }
+  return s.trim();
+}
+function parseKey(text) {
+  let sa;
+  try { sa = JSON.parse(text.trim()); }
+  catch (e) { throw fail('input', 'That isn’t valid JSON. Paste the whole key file, from { to }.'); }
+  if (!sa || typeof sa !== 'object') throw fail('input', 'That isn’t a service account key.');
+  if (sa.type && sa.type !== 'service_account') throw fail('input', `That JSON is a “${sa.type}” credential. You need a service account key.`);
+  if (!sa.client_email || !sa.private_key || !/BEGIN (RSA )?PRIVATE KEY/.test(sa.private_key)) {
+    throw fail('input', 'That JSON is missing client_email or private_key. Download a new key for the service account and paste the whole file.');
+  }
+  return {
+    type: 'service_account', project_id: sa.project_id, private_key_id: sa.private_key_id,
+    private_key: sa.private_key, client_email: sa.client_email, client_id: sa.client_id,
+    token_uri: sa.token_uri || 'https://oauth2.googleapis.com/token'
+  };
+}
+
+/* Proves the key signs in and the calendar is reachable; returns the calendar's name. */
+async function verify(c) {
+  const q = new URLSearchParams({ maxResults: '1', fields: 'summary', timeMin: new Date().toISOString() });
+  const data = await gapi(c, calPath(c) + '/events?' + q);
+  return (data && data.summary) || c.calendarId;
+}
+
+async function connect({ calEl, keyEl, errorEl, btn, keepKey }) {
+  errorEl.hidden = true;
+  calEl.removeAttribute('aria-invalid'); keyEl.removeAttribute('aria-invalid');
+  const show = (msg, el) => { errorEl.textContent = msg; errorEl.hidden = false; if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); } };
+
+  if (!window.isSecureContext || !window.crypto || !crypto.subtle) {
+    return show('This page has to be opened over https:// (or from localhost) so the browser can sign in to Google.');
+  }
+  const calendarId = cleanCalendarId(calEl.value);
+  if (!calendarId) return show('Enter the Calendar ID.', calEl);
+  if (!/@/.test(calendarId)) return show('That doesn’t look like a Calendar ID. It ends in @group.calendar.google.com.', calEl);
+  let key;
+  if (keyEl.value.trim()) {
+    try { key = parseKey(keyEl.value); } catch (e) { return show(e.message, keyEl); }
+  } else if (keepKey && creds) {
+    key = creds.key;
+  } else {
+    return show('Paste the service account key JSON.', keyEl);
+  }
+
+  const next = { calendarId, key };
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Checking…';
+  try {
+    token = null;
+    next.name = await verify(next);
+    creds = next;
+    Local.write(LS.creds, creds);
+    calEl.value = ''; keyEl.value = '';
+    months.clear(); dayIndex = new Map();
+    boot();
+    toast(`Connected to “${creds.name}”`);
+  } catch (e) {
+    token = null;
+    show(explain(e, next));
+  } finally {
+    btn.disabled = false; btn.textContent = label;
+  }
+}
+
+/* =====================================================================
+   EVENTS ON THE CALENDAR (dots + "already on your calendar")
+   ===================================================================== */
+function eventDays(ev) {
+  let from, to; // to is exclusive
+  if (ev.start && ev.start.date) {
+    from = parseYmd(ev.start.date);
+    to = ev.end && ev.end.date ? parseYmd(ev.end.date) : addDays(from, 1);
+  } else if (ev.start && ev.start.dateTime) {
+    const s = new Date(ev.start.dateTime);
+    const e = new Date((ev.end && ev.end.dateTime) || ev.start.dateTime);
+    from = dayOnly(s);
+    to = addDays(dayOnly(new Date(Math.max(+s, +e - 1))), 1);
+  } else return [];
+  if (to <= from) to = addDays(from, 1);
+  const out = [];
+  for (let d = from; d < to && out.length < 400; d = addDays(d, 1)) out.push(ymd(d));
+  return out;
+}
+
+function rebuildIndex() {
+  dayIndex = new Map();
+  months.forEach(mo => mo.events.forEach(ev => {
+    eventDays(ev).forEach(day => {
+      if (!dayIndex.has(day)) dayIndex.set(day, new Map());
+      dayIndex.get(day).set(ev.id, ev.summary || '(No title)');
+    });
+  }));
+}
+
+async function loadMonth(y, m, force) {
+  if (!creds) return;
+  const key = monthKey(y, m);
+  const cur = months.get(key);
+  if (cur && !force && cur.state !== 'error') return;
+  const gen = (cur ? cur.gen : 0) + 1;
+  const using = creds;
+  months.set(key, { state: 'loading', events: cur ? cur.events : [], gen });
+  renderLoading();
+  try {
+    const from = new Date(y, m, 1), to = new Date(y, m + 1, 1);
+    const items = [];
+    let page = '';
+    do {
+      const q = new URLSearchParams({
+        timeMin: from.toISOString(), timeMax: to.toISOString(), singleEvents: 'true',
+        maxResults: '2500', fields: 'nextPageToken,items(id,summary,status,start,end)'
+      });
+      if (page) q.set('pageToken', page);
+      const data = await withRetry(() => gapi(using, calPath(using) + '/events?' + q));
+      items.push(...((data && data.items) || []));
+      page = data && data.nextPageToken;
+    } while (page);
+    const now = months.get(key);
+    if (creds !== using || !now || now.gen !== gen) return;
+    months.set(key, { state: 'ok', events: items.filter(ev => ev.status !== 'cancelled'), gen });
+    setStatus('ok');
+  } catch (e) {
+    const now = months.get(key);
+    if (creds !== using || !now || now.gen !== gen) return;
+    months.set(key, { state: 'error', events: now.events, gen });
+    setStatus(e.kind === 'offline' ? 'offline' : 'error', explain(e, using));
+  }
+  rebuildIndex();
+  renderCalendar();
+  renderSummary();
+}
+
+/* months shown in the grid, plus every month the chosen range touches */
+let ensureTimer = null;
+function ensureLoaded(delay) {
+  clearTimeout(ensureTimer);
+  ensureTimer = setTimeout(() => {
+    const want = new Set();
+    for (let i = -1; i <= 1; i++) want.add(monthKey(cursor.y, cursor.m + i));
+    const n = daysValue();
+    if (n) {
+      const end = addDays(start, n - 1);
+      for (let d = new Date(start.getFullYear(), start.getMonth(), 1); d <= end; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+        want.add(monthKey(d.getFullYear(), d.getMonth()));
+      }
+    }
+    want.forEach(k => { const [y, m] = k.split('-').map(Number); loadMonth(y, m - 1); });
+  }, delay || 0);
+}
+function reloadRange(from, n) {
+  const keys = new Set();
+  for (let i = 0; i < n; i++) { const d = addDays(from, i); keys.add(monthKey(d.getFullYear(), d.getMonth())); }
+  keys.forEach(k => { const [y, m] = k.split('-').map(Number); loadMonth(y, m - 1, true); });
+}
+
+/* =====================================================================
+   CREATE / UNDO
+   ===================================================================== */
+async function pool(tasks, size, onDone) {
+  const results = new Array(tasks.length);
+  let next = 0;
+  async function worker() {
+    while (next < tasks.length) {
+      const i = next++;
+      try { results[i] = { ok: true, value: await tasks[i]() }; }
+      catch (e) { results[i] = { ok: false, error: e }; }
+      onDone();
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(size, tasks.length) }, worker));
+  return results;
+}
+
+async function createEvents() {
+  if (busy || !creds) return;
+  const n = daysValue();
+  $('formError').hidden = true;
+  $('doneNote').hidden = true;
+  if (!n) { $('days').setAttribute('aria-invalid', 'true'); $('days').focus(); renderSummary(); return; }
+  const title = $('title').value.trim();
+  const first = start, using = creds;
+  const dates = Array.from({ length: n }, (_, i) => addDays(first, i));
+
+  busy = true;
+  let done = 0;
+  const btn = $('createBtn');
+  const progress = () => { btn.textContent = n === 1 ? 'Adding…' : `Adding ${done} of ${n}…`; };
+  btn.disabled = true; progress();
+
+  const tasks = dates.map(d => () => withRetry(() => gapi(using, calPath(using) + '/events', {
+    method: 'POST',
+    body: {
+      summary: title,
+      start: { date: ymd(d) },
+      end: { date: ymd(addDays(d, 1)) },
+      transparency: 'opaque'
+    }
+  })));
+  const results = await pool(tasks, 4, () => { done++; progress(); });
+  busy = false;
+
+  const created = results.filter(r => r.ok && r.value && r.value.id).map(r => r.value.id);
+  const failed = results.filter(r => !r.ok);
+  const range = n === 1 ? fmtShort(first) : `${fmtShort(first)} – ${fmtShort(dates[n - 1])}`;
+  const link = `https://calendar.google.com/calendar/r/week/${first.getFullYear()}/${first.getMonth() + 1}/${first.getDate()}`;
+
+  if (failed.length) {
+    $('formError').textContent = (created.length ? `Added ${created.length} of ${n} days. ` : 'Nothing was added. ') + explain(failed[0].error, using);
+    $('formError').hidden = false;
+  }
+  if (created.length) {
+    const what = `${created.length} ${created.length === 1 ? 'day' : 'days'}`;
+    $('doneNote').innerHTML = `✓ Added ${esc(title ? `“${title}”` : 'events')} for ${what}, ${esc(range)}. <a class="link" href="${link}" target="_blank" rel="noopener">Open Google Calendar</a>`;
+    $('doneNote').hidden = false;
+    toast(`Added ${what}`, () => undoCreate(using, created, first, n), link);
+    setStatus('ok');
+  }
+  reloadRange(first, n);
+  renderSummary();
+}
+
+async function undoCreate(using, ids, first, n) {
+  $('doneNote').hidden = true;
+  toast(`Removing ${ids.length} ${ids.length === 1 ? 'event' : 'events'}…`);
+  const results = await pool(ids.map(id => () => withRetry(() =>
+    gapi(using, calPath(using) + '/events/' + encodeURIComponent(id), { method: 'DELETE' })
+      .catch(e => { if (e.kind === 'notfound' || e.kind === 'gone') return null; throw e; }))), 4, () => {});
+  const bad = results.filter(r => !r.ok);
+  toast(bad.length ? `Couldn’t remove ${bad.length}. ${explain(bad[0].error, using)}` : 'Removed');
+  reloadRange(first, n);
+}
+
+/* =====================================================================
+   RENDERING
+   ===================================================================== */
+function daysValue() {
+  const raw = $('days').value.trim();
+  if (!/^\d+$/.test(raw)) return 0;
+  const n = parseInt(raw, 10);
+  return n >= 1 && n <= MAX_DAYS ? n : 0;
+}
+
+function renderCalendar() {
+  const { y, m } = cursor;
+  const first = new Date(y, m, 1);
+  $('monthTitle').textContent = first.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  const gridStart = addDays(first, -((first.getDay() - WEEK_START + 7) % 7));
+  const n = daysValue();
+  const s = ymd(start), e = n ? ymd(addDays(start, n - 1)) : s;
+  const t = ymd(today);
+  let html = '';
+  for (let i = 0; i < 42; i++) {
+    const d = addDays(gridStart, i), k = ymd(d);
+    const evs = dayIndex.get(k);
+    const count = evs ? evs.size : 0;
+    const cls = ['day'];
+    if (d.getMonth() !== m) cls.push('out');
+    if (k === t) cls.push('today');
+    if (k >= s && k <= e) cls.push('in');
+    if (k === s) cls.push('first');
+    if (k === e) cls.push('last');
+    const label = `${fmtLong(d)}${count ? `, ${count} ${count === 1 ? 'event' : 'events'}` : ''}${k === t ? ', today' : ''}`;
+    const titleAttr = count ? ` title="${esc([...evs.values()].slice(0, 6).join('\n'))}"` : '';
+    html += `<button type="button" class="${cls.join(' ')}" data-date="${k}" aria-label="${esc(label)}" aria-pressed="${k === s}" tabindex="${k === s ? 0 : -1}"${titleAttr}>
+      <span class="num">${d.getDate()}</span><span class="dots">${'<i></i>'.repeat(Math.min(count, 3))}</span></button>`;
+  }
+  const focused = $('grid').contains(document.activeElement) ? document.activeElement.dataset.date : null;
+  $('grid').innerHTML = html;
+  if (focused) { const cell = $('grid').querySelector(`[data-date="${focused}"]`); if (cell) cell.focus(); }
+  // keep one cell tabbable even if the start date is in another month
+  if (!$('grid').querySelector('[tabindex="0"]')) $('grid').querySelector(`[data-date="${ymd(new Date(y, m, Math.min(start.getDate(), 28)))}"]`).tabIndex = 0;
+  renderLoading();
+}
+
+function renderLoading() {
+  let loading = false;
+  months.forEach(mo => { if (mo.state === 'loading') loading = true; });
+  $('calLoading').hidden = !loading;
+}
+
+function renderSummary() {
+  const n = daysValue();
+  $('startLabel').textContent = fmtStart(start);
+  const daysEl = $('days');
+  const btn = $('createBtn');
+  if (!n) {
+    daysEl.setAttribute('aria-invalid', 'true');
+    $('summary').textContent = `Enter a number of days from 1 to ${MAX_DAYS}.`;
+    $('summary').classList.add('error');
+    $('existing').hidden = true;
+    if (!busy) { btn.disabled = true; btn.textContent = 'Add to calendar'; }
+    return;
+  }
+  daysEl.removeAttribute('aria-invalid');
+  $('summary').classList.remove('error');
+  const end = addDays(start, n - 1);
+  $('summary').textContent = n === 1
+    ? `One all-day event on ${fmtShort(start)}.`
+    : `${n} all-day events, one each day from ${fmtShort(start)} to ${fmtShort(end)}.`;
+  if (!busy) {
+    btn.disabled = !creds;
+    btn.textContent = `Add ${n} ${n === 1 ? 'day' : 'days'} to calendar`;
+  }
+
+  // what is already on the calendar in that range
+  const title = $('title').value.trim().toLowerCase();
+  const rows = [];
+  let dupes = 0;
+  for (let i = 0; i < n; i++) {
+    const d = addDays(start, i), evs = dayIndex.get(ymd(d));
+    if (!evs) continue;
+    let dupe = false;
+    evs.forEach(name => { rows.push([d, name]); if (title && name.toLowerCase() === title) dupe = true; });
+    if (dupe) dupes++;
+  }
+  const box = $('existing');
+  if (!rows.length) { box.hidden = true; return; }
+  const shown = rows.slice(0, 5);
+  box.innerHTML = `<strong>Already on this calendar</strong><ul>${shown.map(([d, name]) =>
+    `<li><b>${esc(fmtShort(d))}</b><span>${esc(name)}</span></li>`).join('')}</ul>` +
+    (rows.length > shown.length ? `<div class="hint">and ${rows.length - shown.length} more</div>` : '') +
+    (dupes ? `<div class="warn">${dupes === 1 ? '1 of these days already has' : `${dupes} of these days already have`} an event with this title.</div>` : '');
+  box.hidden = false;
+}
+
+function setStatus(state, message) {
+  const el = $('status');
+  el.dataset.state = state;
+  $('statusText').textContent =
+    state === 'ok' ? (creds ? creds.name : 'Connected') :
+    state === 'offline' ? 'Offline' :
+    state === 'error' ? 'Problem reaching Google' : 'Connecting…';
+  const banner = $('banner');
+  banner.hidden = !(state === 'offline' || state === 'error');
+  banner.dataset.state = state;
+  $('bannerText').textContent = message || '';
+  $('bannerSettings').hidden = state === 'offline';
+}
+
+function renderSettingsFacts() {
+  $('factName').textContent = creds ? creds.name : '—';
+  $('factId').textContent = creds ? creds.calendarId : '—';
+  $('factEmail').textContent = creds ? creds.key.client_email : '—';
+  $('credCal').value = creds ? creds.calendarId : '';
+  $('credKey').value = '';
+  $('credError').hidden = true;
+}
+
+/* ---------- toast ---------- */
+let toastTimer = null, toastUndo = null;
+function toast(message, undo, link) {
+  $('toastMsg').textContent = message;
+  toastUndo = undo || null;
+  $('toastUndo').hidden = !undo;
+  $('toastLink').hidden = !link;
+  if (link) $('toastLink').href = link;
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, undo ? 10000 : 5000);
+}
+function hideToast() { $('toast').classList.remove('show'); toastUndo = null; }
+$('toastUndo').addEventListener('click', () => { const fn = toastUndo; hideToast(); if (fn) fn(); });
+
+/* =====================================================================
+   THEMES (per device)
+   ===================================================================== */
+const THEMES = [
+  { id: 'auto', name: 'Auto', note: 'Garden by day, Night garden when your device is in dark mode' },
+  { id: 'garden', name: 'Garden', note: 'Fresh greens, sunny highlights' },
+  { id: 'night', name: 'Night garden', note: 'Garden after dark' },
+  { id: 'citrus', name: 'Citrus', note: 'Warm cream with orange and lime' },
+  { id: 'ocean', name: 'Ocean', note: 'Cool blues with a coral pop' },
+  { id: 'berry', name: 'Berry', note: 'Deep plum, pink and gold' },
+  { id: 'paper', name: 'Paper', note: 'Sepia notebook with serif headings' },
+  { id: 'terminal', name: 'Terminal', note: 'Green phosphor on black, all monospace' },
+  { id: 'contrast', name: 'High contrast', note: 'Black on white, strongest legibility' }
+];
+const themeMetas = [...document.querySelectorAll('meta[name="theme-color"]')].map(m => ({ m, content: m.content }));
+function savedTheme() {
+  const t = Local.read(LS.theme, 'auto');
+  return THEMES.some(x => x.id === t) ? t : 'auto';
+}
+function applyTheme(id) {
+  const root = document.documentElement;
+  if (id === 'auto') {
+    delete root.dataset.theme;
+    themeMetas.forEach(({ m, content }) => { m.content = content; });
+  } else {
+    root.dataset.theme = id;
+    const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+    themeMetas.forEach(({ m }) => { m.content = bg; });
+  }
+}
+function renderThemes() {
+  const cur = savedTheme();
+  // the preview is a tiny week: a few plain days, a selected range, one marked day
+  $('themes').innerHTML = THEMES.map(t =>
+    `<button type="button" class="swatch" data-theme="${t.id}" data-pick="${t.id}" aria-pressed="${t.id === cur}">
+      <span class="sw-prev" aria-hidden="true"><i></i><i class="a"></i><i class="s"></i><i class="s"></i><i class="m"></i></span>
+      <span class="sw-name">${esc(t.name)}</span><span class="sw-note">${esc(t.note)}</span>
+    </button>`).join('');
+}
+$('themes').addEventListener('click', e => {
+  const b = e.target.closest('[data-pick]');
+  if (!b) return;
+  const id = b.dataset.pick;
+  Local.write(LS.theme, id);
+  applyTheme(id);
+  renderThemes();
+  $('themes').querySelector(`[data-pick="${id}"]`).focus();
+});
+applyTheme(savedTheme());
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+function selectDate(d, focus) {
+  start = dayOnly(d);
+  if (start.getFullYear() !== cursor.y || start.getMonth() !== cursor.m) cursor = { y: start.getFullYear(), m: start.getMonth() };
+  $('doneNote').hidden = true;
+  renderCalendar(); renderSummary(); ensureLoaded(150);
+  if (focus) { const cell = $('grid').querySelector(`[data-date="${ymd(start)}"]`); if (cell) cell.focus(); }
+}
+function shiftMonth(by) {
+  cursor = { y: new Date(cursor.y, cursor.m + by, 1).getFullYear(), m: new Date(cursor.y, cursor.m + by, 1).getMonth() };
+  renderCalendar(); ensureLoaded(150);
+}
+
+$('grid').addEventListener('click', e => {
+  const b = e.target.closest('[data-date]');
+  if (b) selectDate(parseYmd(b.dataset.date));
+});
+$('grid').addEventListener('keydown', e => {
+  const b = e.target.closest('[data-date]');
+  if (!b) return;
+  const d = parseYmd(b.dataset.date);
+  const moves = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+  let next = null;
+  if (moves[e.key] !== undefined) next = addDays(d, moves[e.key]);
+  else if (e.key === 'PageUp') next = new Date(d.getFullYear(), d.getMonth() - 1, Math.min(d.getDate(), 28));
+  else if (e.key === 'PageDown') next = new Date(d.getFullYear(), d.getMonth() + 1, Math.min(d.getDate(), 28));
+  else if (e.key === 'Home') next = new Date(d.getFullYear(), d.getMonth(), 1);
+  else if (e.key === 'End') next = new Date(d.getFullYear(), d.getMonth() + 1, 0);
+  if (!next) return;
+  e.preventDefault();
+  selectDate(next, true);
+});
+$('prevMonth').addEventListener('click', () => shiftMonth(-1));
+$('nextMonth').addEventListener('click', () => shiftMonth(1));
+$('todayBtn').addEventListener('click', () => selectDate(today));
+
+// swipe left/right on the calendar to change month (phones)
+let swipe = null;
+$('grid').addEventListener('touchstart', e => { const t = e.touches[0]; swipe = { x: t.clientX, y: t.clientY }; }, { passive: true });
+$('grid').addEventListener('touchend', e => {
+  if (!swipe) return;
+  const t = e.changedTouches[0], dx = t.clientX - swipe.x, dy = t.clientY - swipe.y;
+  swipe = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) shiftMonth(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+$('days').addEventListener('input', () => { $('doneNote').hidden = true; renderCalendar(); renderSummary(); ensureLoaded(400); });
+$('days').addEventListener('blur', () => { if (!$('days').value.trim()) { $('days').value = DEFAULT_DAYS; renderCalendar(); renderSummary(); } });
+function step(by) {
+  const n = daysValue() || DEFAULT_DAYS;
+  $('days').value = Math.max(1, Math.min(MAX_DAYS, n + by));
+  $('doneNote').hidden = true;
+  renderCalendar(); renderSummary(); ensureLoaded(400);
+}
+$('minus').addEventListener('click', () => step(-1));
+$('plus').addEventListener('click', () => step(1));
+$('title').addEventListener('input', renderSummary);
+$('form').addEventListener('submit', e => { e.preventDefault(); createEvents(); });
+
+$('bannerRetry').addEventListener('click', () => {
+  months.forEach((mo, k) => { if (mo.state === 'error') months.delete(k); });
+  token = null;
+  setStatus('idle');
+  ensureLoaded();
+});
+
+/* key file picker (handy on phones, where pasting a long JSON is awkward) */
+let pickFor = null;
+document.querySelectorAll('[data-file]').forEach(b => b.addEventListener('click', () => { pickFor = $(b.dataset.file); $('filePick').value = ''; $('filePick').click(); }));
+$('filePick').addEventListener('change', async () => {
+  const f = $('filePick').files[0];
+  if (!f || !pickFor) return;
+  pickFor.value = await f.text();
+  pickFor.removeAttribute('aria-invalid');
+});
+
+/* settings and setup */
+function openSettings() {
+  view = 'settings';
+  document.body.dataset.view = 'settings';
+  renderSettingsFacts();
+  renderThemes();
+  document.title = 'Settings – Days';
+  window.scrollTo(0, 0);
+}
+function closeSettings() {
+  view = 'main';
+  document.body.dataset.view = 'main';
+  document.title = 'Days';
+  window.scrollTo(0, 0);
+}
+$('openSettings').addEventListener('click', openSettings);
+$('bannerSettings').addEventListener('click', openSettings);
+$('closeSettings').addEventListener('click', closeSettings);
+$('copyEmail').addEventListener('click', async () => {
+  if (!creds) return;
+  try { await navigator.clipboard.writeText(creds.key.client_email); toast('Service account email copied'); }
+  catch (e) { toast(creds.key.client_email); }
+});
+$('setupForm').addEventListener('submit', e => {
+  e.preventDefault();
+  connect({ calEl: $('setupCal'), keyEl: $('setupKey'), errorEl: $('setupError'), btn: $('setupBtn'), keepKey: false });
+});
+$('credForm').addEventListener('submit', e => {
+  e.preventDefault();
+  connect({ calEl: $('credCal'), keyEl: $('credKey'), errorEl: $('credError'), btn: $('credBtn'), keepKey: true });
+});
+$('disconnect').addEventListener('click', () => {
+  if (!confirm('Remove the calendar connection from this device? Events already added stay in Google Calendar.')) return;
+  creds = null; token = null;
+  Local.remove(LS.creds);
+  months.clear(); dayIndex = new Map();
+  showSetup();
+});
+
+function showSetup() {
+  document.body.dataset.view = 'setup';
+  $('setup').hidden = false;
+  $('setupCal').value = ''; $('setupKey').value = '';
+  $('setupError').hidden = true;
+  document.title = 'Days';
+  if (finePointer()) $('setupCal').focus();
+}
+function boot() {
+  $('setup').hidden = true;
+  closeSettings();
+  setStatus('idle');
+  renderCalendar();
+  renderSummary();
+  ensureLoaded();
+}
+
+// pick up changes made elsewhere when the app is looked at again
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && creds && view === 'main') {
+    months.forEach((mo, k) => { const [y, m] = k.split('-').map(Number); loadMonth(y, m - 1, true); });
+  }
+});
+window.addEventListener('online', () => { if (creds) $('bannerRetry').click(); });
+
+/* ---------- start ---------- */
+const DOW = Array.from({ length: 7 }, (_, i) => new Date(2023, 0, 1 + ((WEEK_START + i) % 7))); // 1 Jan 2023 was a Sunday
+$('dow').innerHTML = DOW.map(d => `<span>${esc(d.toLocaleDateString(undefined, { weekday: 'short' }))}</span>`).join('');
+
+const saved = Local.read(LS.creds, null);
+if (saved && saved.calendarId && saved.key && saved.key.private_key) { creds = saved; boot(); }
+else showSetup();
+})();
+</script>
+</body>
+</html>
