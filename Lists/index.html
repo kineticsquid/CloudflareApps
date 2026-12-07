@@ -386,6 +386,17 @@ body[data-view="setup"] .app { display: none; }
 .sw-chip { width: 20px; height: 20px; border-radius: 6px; background: var(--accent); flex: none; }
 .sw-name { font: 700 0.95rem/1.15 var(--display); }
 .sw-note { font-size: 0.78rem; line-height: 1.3; color: var(--muted); }
+
+/* ---------- step four: user ID and private lists ---------- */
+.btn.lock-toggle { background: transparent; color: var(--muted); border: 1.5px solid var(--line); }
+.btn.lock-toggle:hover { color: var(--ink); border-color: var(--accent); }
+.btn.lock-toggle[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.new-hint { margin: -0.45rem 0.5rem 0.9rem; font-size: 0.8125rem; color: var(--muted); }
+.nav .lock { width: 15px; height: 15px; flex: none; opacity: 0.8; margin-left: -0.15rem; }
+.nav .lock svg { width: 100%; height: 100%; display: block; }
+.icon.lock-on { color: var(--accent); }
+.whoami { font-size: 0.8125rem; color: var(--muted); margin: -0.6rem 0 1rem 0.5rem; }
+.whoami strong { color: var(--ink); font-weight: 600; }
 </style>
 </head>
 <body data-view="lists">
@@ -401,20 +412,36 @@ body[data-view="setup"] .app { display: none; }
       <input class="field" id="setupToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false">
     </label>
     <p class="hint">Tip: paste the whole REST snippet from the Upstash console (the two <code>UPSTASH_REDIS_REST_…</code> lines) into either box and both are filled in.</p>
+    <label>Your user ID
+      <input class="field" id="setupUser" placeholder="e.g. andy" maxlength="40" autocapitalize="off" autocorrect="off" spellcheck="false">
+    </label>
+    <p class="hint">Use the same user ID on each of your devices to see your private lists there.</p>
     <p class="error" id="setupError" hidden></p>
     <button class="btn" id="setupBtn">Connect</button>
+  </form>
+  <form class="card" id="userForm" autocomplete="off" hidden>
+    <h1 class="brand">Lists</h1>
+    <p>Who’s using this device? Private lists are shown only to the user ID that created them. Use the same user ID on each of your devices.</p>
+    <label>Your user ID
+      <input class="field" id="userInput" placeholder="e.g. andy" maxlength="40" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+    </label>
+    <p class="error" id="userError" hidden></p>
+    <button class="btn">Continue</button>
   </form>
 </div>
 
 <div class="app" id="app">
   <aside class="side" aria-label="Your lists">
     <h1 class="brand">Lists</h1>
+    <p class="whoami" id="whoami"></p>
     <form class="new-list" id="newListForm" autocomplete="off">
       <input class="field" id="newListName" placeholder="New list" aria-label="New list name" enterkeyhint="done" maxlength="80">
+      <button type="button" class="btn square lock-toggle" id="newPrivate" aria-pressed="false" aria-label="Private list" title="Private: only you will see this list"></button>
       <button class="btn square" aria-label="Create list" title="Create list">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
       </button>
     </form>
+    <p class="new-hint" id="newHint" hidden>New list will be private: only you will see it.</p>
     <ul class="nav" id="nav"></ul>
     <p class="side-empty" id="sideEmpty" hidden></p>
     <div class="side-foot">
@@ -433,7 +460,7 @@ body[data-view="setup"] .app { display: none; }
 
     <div id="noList" class="empty" hidden>
       <strong>Pick a list, or create one</strong>
-      Lists are shared with everyone connected to the same Upstash database.
+      Lists are shared with everyone connected to the same Upstash database, except private lists (marked with a lock), which only their creator sees.
     </div>
 
     <div id="open" hidden>
@@ -442,6 +469,7 @@ body[data-view="setup"] .app { display: none; }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
         <input class="title" id="title" aria-label="List name (edit to rename)" title="Click to rename" enterkeyhint="done" maxlength="80" autocomplete="off">
+        <button class="icon" id="privacyBtn" aria-pressed="false" hidden></button>
         <button class="icon danger" id="deleteList" aria-label="Delete list" title="Delete list">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>
         </button>
@@ -474,6 +502,16 @@ body[data-view="setup"] .app { display: none; }
         <div class="themes" id="themes"></div>
       </div>
 
+      <form class="card" id="userSettingsForm" autocomplete="off">
+        <h3>User ID</h3>
+        <p>Private lists are shown only to the user ID that created them. Use the same user ID on each of your devices. This isn’t a password: anyone who types your user ID can see your private lists.</p>
+        <label>Your user ID
+          <input class="field" id="userSettingsInput" maxlength="40" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+        </label>
+        <p class="error" id="userSettingsError" hidden></p>
+        <button class="btn">Save user ID</button>
+      </form>
+
       <form class="card" id="credForm" autocomplete="off">
         <h3>Upstash connection</h3>
         <p>Change these to point this device at a different database or to replace a token.</p>
@@ -495,7 +533,7 @@ body[data-view="setup"] .app { display: none; }
 
       <div class="card">
         <h3>This device</h3>
-        <p>Disconnecting removes the saved credentials and the offline copy of your lists from this device. The lists themselves stay in Upstash.</p>
+        <p>Disconnecting removes the saved credentials and the offline copy of your lists from this device. The lists themselves stay in Upstash, and your user ID is kept.</p>
         <button type="button" class="btn quiet danger" id="disconnect">Disconnect this device</button>
       </div>
     </section>
@@ -517,7 +555,12 @@ body[data-view="setup"] .app { display: none; }
    Remote (Upstash Redis): ONE hash, key REMOTE_KEY. Every list and every
    item is its own field, holding a small JSON document:
 
-     list:<id>  -> { id, name, status, created, updated }
+     list:<id>  -> { id, name, status, owner, private, created, updated }
+                   owner: user ID of whoever created the list (lists made before
+                   user IDs existed have none)
+                   private: true = shown only on devices whose user ID is `owner`.
+                   This is a courtesy filter, not security: the data is still in
+                   the shared hash, readable by anyone with the token.
      item:<id>  -> { id, list, description, type, status, complete, weekly, created, updated }
                    weekly: true = a staple that always stays on the list (can't be checked off or deleted)
      order:<listId>
@@ -541,6 +584,7 @@ body[data-view="setup"] .app { display: none; }
      tl:dirty        -> [ field, ... ]          changes not yet pushed
      tl:last         -> last opened list id
      tl:theme        -> colour theme for this device
+     tl:user         -> user ID on this device (lowercase); decides which private lists show
 
    Sync cycle (on load, after every change, every POLL_MS while visible):
      1. HGETALL the hash
@@ -548,7 +592,7 @@ body[data-view="setup"] .app { display: none; }
      3. HSET whatever is still newer locally; HDEL expired tombstones
    ===================================================================== */
 const REMOTE_KEY = 'tl:data';
-const LS = { creds: 'tl:creds', cache: 'tl:cache', dirty: 'tl:dirty', last: 'tl:last', theme: 'tl:theme' };
+const LS = { creds: 'tl:creds', cache: 'tl:cache', dirty: 'tl:dirty', last: 'tl:last', theme: 'tl:theme', user: 'tl:user' };
 const POLL_MS = 5000;        // how often to check for other people's changes
 const RETRY_MS = 15000;      // how often to retry while offline
 const TOMBSTONE_DAYS = 30;
@@ -575,6 +619,8 @@ const Local = {
 
 /* ---------- state ---------- */
 let creds = null;            // { url, token }
+let user = null;             // user ID on this device, lowercase
+let newPrivate = false;      // state of the private toggle beside "New list"
 const docs = new Map();      // field -> document (lists and items)
 const dirty = new Set();     // fields changed locally and not yet pushed
 let currentId = null;
@@ -598,9 +644,16 @@ const orderField = listId => 'order:' + listId;
 const isOpen = it => it.weekly || !it.complete;   // weekly items are always still to buy
 const byCreated = (a, b) => (a.created || 0) - (b.created || 0) || String(a.id).localeCompare(String(b.id));
 
+/* User IDs are case-insensitive so "Andy" on the phone and "andy" on the laptop match. */
+const normalizeUser = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 40);
+const isPrivate = l => !!(l && l.private);
+const canSee = l => !!l && (!l.private || (!!user && l.owner === user));
+const isMine = l => !!l && !!user && l.owner === user;
+const listVisible = listId => canSee(docs.get(listField(listId)));
+
 function activeLists() {
   const out = [];
-  docs.forEach((d, f) => { if (f.startsWith('list:') && d.status !== 'deleted') out.push(d); });
+  docs.forEach((d, f) => { if (f.startsWith('list:') && d.status !== 'deleted' && canSee(d)) out.push(d); });
   return out.sort(byCreated);
 }
 function itemsOf(listId) {
@@ -610,7 +663,7 @@ function itemsOf(listId) {
 }
 function current() {
   const l = currentId ? docs.get(listField(currentId)) : null;
-  return l && l.status !== 'deleted' ? l : null;
+  return l && l.status !== 'deleted' && canSee(l) ? l : null;
 }
 function findItem(id) {
   const it = docs.get(itemField(id));
@@ -741,9 +794,10 @@ function schedulePoll() {
 function afterRemoteChange() {
   if (currentId && !current()) {
     // the open list was deleted on another device
+    const gone = docs.get(listField(currentId));
     currentId = null; editingId = null;
     if (view() === 'list') document.body.dataset.view = 'lists';
-    toast('This list was deleted on another device');
+    toast(gone && gone.status !== 'deleted' ? 'This list was made private on another device' : 'This list was deleted on another device');
   }
   if (editingId && !findItem(editingId)) editingId = null;
   renderNav();
@@ -802,10 +856,12 @@ function wirePaste(urlEl, tokenEl) {
   }));
 }
 
-async function connect(urlEl, tokenEl, errorEl, btn) {
+async function connect(urlEl, tokenEl, errorEl, btn, userEl) {
   const next = { url: normalizeUrl(urlEl.value), token: tokenEl.value.trim().replace(/^["']|["']$/g, '') };
+  const nextUser = userEl ? normalizeUser(userEl.value) : user;
   errorEl.hidden = true;
   if (!next.url || !next.token) { errorEl.textContent = 'Enter both the REST URL and the REST token.'; errorEl.hidden = false; return; }
+  if (!nextUser) { errorEl.textContent = 'Enter a user ID.'; errorEl.hidden = false; return; }
   const label = btn.textContent;
   btn.disabled = true; btn.textContent = 'Connecting…';
   try {
@@ -814,6 +870,7 @@ async function connect(urlEl, tokenEl, errorEl, btn) {
     if (!sameDb) clearLocalData();
     creds = next;
     Local.write(LS.creds, creds);
+    setUser(nextUser);
     boot();
   } catch (e) {
     errorEl.textContent =
@@ -834,10 +891,32 @@ function showSetup() {
   clearTimeout(pollTimer);
   document.body.dataset.view = 'setup';
   $('setup').hidden = false;
+  $('setupForm').hidden = false; $('userForm').hidden = true;
   $('setupUrl').value = ''; $('setupToken').value = '';
+  $('setupUser').value = user || '';
   if (finePointer()) $('setupUrl').focus();
 }
+/* Connected, but this device has no user ID yet (e.g. it was set up before
+   user IDs existed): ask for one before showing any lists. */
+function showUserSetup() {
+  clearTimeout(pollTimer);
+  document.body.dataset.view = 'setup';
+  $('setup').hidden = false;
+  $('setupForm').hidden = true; $('userForm').hidden = false;
+  $('userInput').value = '';
+  $('userError').hidden = true;
+  $('userInput').focus();
+}
+function setUser(next) {
+  user = normalizeUser(next) || null;
+  if (user) Local.write(LS.user, user); else Local.remove(LS.user);
+  renderWhoami();
+}
+function renderWhoami() {
+  $('whoami').innerHTML = user ? `Signed in as <strong>${esc(user)}</strong>` : '';
+}
 function boot() {
+  if (!user) { showUserSetup(); return; }
   $('setup').hidden = true;
   docs.clear(); dirty.clear();
   Object.entries(Local.read(LS.cache, {}) || {}).forEach(([f, d]) => docs.set(f, d));
@@ -883,7 +962,7 @@ function guessType(description, listId) {
   if (own) return own.type;
   let best = null;
   docs.forEach((d, f) => {
-    if (f.startsWith('cat:') && d.key === key && (!best || (d.updated || 0) > (best.updated || 0))) best = d;
+    if (f.startsWith('cat:') && d.key === key && listVisible(d.list) && (!best || (d.updated || 0) > (best.updated || 0))) best = d;
   });
   if (best) return best.type;
   const hit = KEYWORDS.find(k => k.re.test(key));
@@ -902,7 +981,7 @@ function allTypes(listId) {
   const add = t => { if (t && !seen.has(t.toLowerCase())) seen.set(t.toLowerCase(), t); };
   itemsOf(listId).forEach(it => add(it.type));
   Object.keys(DEFAULT_TYPES).forEach(add);
-  docs.forEach((d, f) => { if (f.startsWith('item:') && d.status !== 'deleted') add(d.type); });
+  docs.forEach((d, f) => { if (f.startsWith('item:') && d.status !== 'deleted' && listVisible(d.list)) add(d.type); });
   return [...seen.values()];
 }
 function normalizeType(raw, listId) {
@@ -918,14 +997,17 @@ function hue(type) {
 }
 
 /* ---------- list operations ---------- */
-function createList(name) {
+function createList(name, priv) {
   const id = uid();
-  put(listField(id), { id, name, status: 'active', created: now() });
+  const list = { id, name, status: 'active', owner: user, created: now() };
+  if (priv) list.private = true;
+  put(listField(id), list);
   persist(); queueSync();
   openList(id, true);
 }
 function openList(id, focusAdd) {
-  currentId = id && docs.has(listField(id)) && docs.get(listField(id)).status !== 'deleted' ? id : null;
+  const l = id ? docs.get(listField(id)) : null;
+  currentId = l && l.status !== 'deleted' && canSee(l) ? id : null;
   editingId = null;
   if (currentId) Local.write(LS.last, currentId);
   document.body.dataset.view = currentId ? 'list' : 'lists';
@@ -943,6 +1025,20 @@ function renameList(name) {
   list.name = name;
   put(listField(list.id), list);
   persist(); renderNav(); queueSync();
+}
+/* Only the list's owner can switch it between private and shared. */
+function togglePrivate() {
+  const list = current();
+  if (!list || !isMine(list)) return;
+  const was = isPrivate(list);
+  const apply = priv => {
+    const l = docs.get(listField(list.id)) || list; // the copy may have been replaced by a sync
+    if (priv) l.private = true; else delete l.private;
+    put(listField(l.id), l);
+    persist(); render(); queueSync();
+  };
+  apply(!was);
+  toast(was ? `“${list.name}” is now shared with everyone` : `“${list.name}” is now private to you`, () => apply(was));
 }
 function deleteList() {
   const list = current();
@@ -1070,8 +1166,11 @@ const ICON = {
   x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   repeat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>',
   grip: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>',
-  chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
+  chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  unlock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>'
 };
+$('newPrivate').innerHTML = ICON.unlock;
 
 function render() { renderNav(); renderOpen(); }
 
@@ -1079,8 +1178,9 @@ function renderNav() {
   const all = activeLists();
   $('nav').innerHTML = all.map(l => {
     const left = itemsOf(l.id).filter(isOpen).length;
-    return `<li><button type="button" data-list="${esc(l.id)}" aria-current="${l.id === currentId}">
-      <span class="name">${esc(l.name)}</span><span class="count" aria-label="${left} to do">${left || ''}</span>
+    const priv = isPrivate(l) ? `<span class="lock" title="Private: only you can see this list">${ICON.lock}</span>` : '';
+    return `<li><button type="button" data-list="${esc(l.id)}" aria-current="${l.id === currentId}"${isPrivate(l) ? ' aria-description="Private"' : ''}>
+      ${priv}<span class="name">${esc(l.name)}</span><span class="count" aria-label="${left} to do">${left || ''}</span>
     </button></li>`;
   }).join('');
   const empty = $('sideEmpty');
@@ -1141,6 +1241,7 @@ function renderOpen() {
   if (!list) { document.title = 'Lists'; return; }
   document.title = list.name + ' – Lists';
   if (document.activeElement !== $('title')) $('title').value = list.name;
+  renderPrivacyBtn(list);
 
   const items = itemsOf(list.id);
   const todo = items.filter(isOpen);
@@ -1206,6 +1307,26 @@ function renderOpen() {
   }
 }
 
+/* Lock button in the list header. Its owner can flip it; others never see a
+   private list, and on shared lists they don't own the button stays hidden. */
+function renderPrivacyBtn(list) {
+  const b = $('privacyBtn');
+  const priv = isPrivate(list);
+  b.hidden = !isMine(list);
+  b.innerHTML = priv ? ICON.lock : ICON.unlock;
+  b.classList.toggle('lock-on', priv);
+  b.setAttribute('aria-pressed', String(priv));
+  b.setAttribute('aria-label', 'Private list');
+  b.title = priv ? 'Private: only you can see this list. Click to share it with everyone.' : 'Shared with everyone. Click to make it private to you.';
+}
+function renderNewPrivate() {
+  const b = $('newPrivate');
+  b.setAttribute('aria-pressed', String(newPrivate));
+  b.innerHTML = newPrivate ? ICON.lock : ICON.unlock;
+  b.title = newPrivate ? 'Private: only you will see this list. Click to make it shared.' : 'Shared with everyone. Click to make the new list private.';
+  $('newHint').hidden = !newPrivate;
+}
+
 function renderSuggest() {
   const list = current();
   const box = $('suggest');
@@ -1245,8 +1366,14 @@ $('newListForm').addEventListener('submit', e => {
   const name = $('newListName').value.trim();
   if (!name) { $('newListName').focus(); return; }
   $('newListName').value = '';
-  createList(name);
+  createList(name, newPrivate);
+  newPrivate = false; renderNewPrivate(); // each new list starts out shared
 });
+$('newPrivate').addEventListener('click', () => {
+  newPrivate = !newPrivate; renderNewPrivate();
+  if (finePointer()) $('newListName').focus();
+});
+$('privacyBtn').addEventListener('click', togglePrivate);
 $('nav').addEventListener('click', e => {
   const b = e.target.closest('[data-list]');
   if (b) openList(b.dataset.list);
@@ -1500,6 +1627,8 @@ function openSettings() {
   $('credUrl').value = creds ? creds.url : '';
   $('credToken').value = creds ? creds.token : '';
   $('credError').hidden = true;
+  $('userSettingsInput').value = user || '';
+  $('userSettingsError').hidden = true;
   renderThemes();
   render();
   window.scrollTo(0, 0);
@@ -1507,7 +1636,26 @@ function openSettings() {
 $('openSettings').addEventListener('click', openSettings);
 $('bannerAction').addEventListener('click', openSettings);
 $('syncNow').addEventListener('click', () => { sync(); });
-$('setupForm').addEventListener('submit', e => { e.preventDefault(); connect($('setupUrl'), $('setupToken'), $('setupError'), $('setupBtn')); });
+$('setupForm').addEventListener('submit', e => { e.preventDefault(); connect($('setupUrl'), $('setupToken'), $('setupError'), $('setupBtn'), $('setupUser')); });
+$('userForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const next = normalizeUser($('userInput').value);
+  if (!next) { $('userError').textContent = 'Enter a user ID.'; $('userError').hidden = false; return; }
+  setUser(next);
+  boot();
+});
+$('userSettingsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const next = normalizeUser($('userSettingsInput').value);
+  const err = $('userSettingsError');
+  if (!next) { err.textContent = 'Enter a user ID.'; err.hidden = false; return; }
+  err.hidden = true;
+  $('userSettingsInput').value = next;
+  if (next === user) return;
+  setUser(next);
+  renderNav();
+  toast(`Now using user ID “${next}”`);
+});
 $('credForm').addEventListener('submit', e => {
   e.preventDefault();
   const url = normalizeUrl($('credUrl').value);
@@ -1532,6 +1680,8 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('online', () => sync());
 
 /* ---------- start ---------- */
+user = normalizeUser(Local.read(LS.user, '')) || null;
+renderWhoami(); renderNewPrivate();
 creds = Local.read(LS.creds, null);
 if (creds && creds.url && creds.token) boot(); else { creds = null; showSetup(); }
 })();
