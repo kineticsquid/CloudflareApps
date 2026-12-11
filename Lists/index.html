@@ -397,6 +397,22 @@ body[data-view="setup"] .app { display: none; }
 .icon.lock-on { color: var(--accent); }
 .whoami { font-size: 0.8125rem; color: var(--muted); margin: -0.6rem 0 1rem 0.5rem; }
 .whoami strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- step five: local (this device only) mode ---------- */
+.setup .switch { width: 100%; margin: 0 0 1rem; padding: 0.7rem 0.85rem; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font-family: var(--body); }
+.setup .switch[aria-checked="true"] { border-color: var(--accent); }
+.modes { margin: 0 0 1rem; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
+.modes li { font-size: 0.9375rem; color: var(--muted); line-height: 1.4; }
+.modes strong { color: var(--ink); }
+.sync[data-state="local"] .dot { background: var(--accent); }
+body[data-mode="local"] #newPrivate,
+body[data-mode="local"] #newHint,
+body[data-mode="local"] #privacyBtn,
+body[data-mode="local"] .nav .lock,
+body[data-mode="local"] .whoami,
+body[data-mode="local"] #userSettingsForm,
+body[data-mode="local"] #syncCard,
+body:not([data-mode="local"]) .local-only { display: none !important; }
 </style>
 </head>
 <body data-view="lists">
@@ -404,18 +420,28 @@ body[data-view="setup"] .app { display: none; }
 <div class="setup" id="setup" hidden>
   <form class="card" id="setupForm" autocomplete="off">
     <h1 class="brand">Lists</h1>
-    <p>Connect this device to your Upstash Redis database. You only do this once per device.</p>
-    <label>REST URL
-      <input class="field" id="setupUrl" placeholder="https://your-database.upstash.io" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false">
-    </label>
-    <label>REST token
-      <input class="field" id="setupToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false">
-    </label>
-    <p class="hint">Tip: paste the whole REST snippet from the Upstash console (the two <code>UPSTASH_REDIS_REST_…</code> lines) into either box and both are filled in.</p>
-    <label>Your user ID
-      <input class="field" id="setupUser" placeholder="e.g. andy" maxlength="40" autocapitalize="off" autocorrect="off" spellcheck="false">
-    </label>
-    <p class="hint">Use the same user ID on each of your devices to see your private lists there.</p>
+    <p>Lists for shopping, packing and to-dos, with items sorted into sections. Choose how this device keeps them:</p>
+    <ul class="modes">
+      <li><strong>Shared:</strong> lists are stored in an Upstash Redis database you own, so they sync across your devices and with anyone you give the database details to. Needs a free Upstash account.</li>
+      <li><strong>Private, this device only:</strong> lists are stored in this browser and nowhere else. Nothing to sign up for, but they don’t sync, and clearing this site’s data in the browser deletes them. You can connect to Upstash later and take your lists with you.</li>
+    </ul>
+    <button type="button" class="switch" role="switch" aria-checked="false" id="setupLocal">
+      <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+      <span class="switch-text">Private, this device only<span>Keep lists in this browser, no Upstash needed</span></span>
+    </button>
+    <div id="setupShared">
+      <label>REST URL
+        <input class="field" id="setupUrl" placeholder="https://your-database.upstash.io" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </label>
+      <label>REST token
+        <input class="field" id="setupToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </label>
+      <p class="hint">Find both on your database’s page in the Upstash console, under REST API. Tip: paste the whole snippet (the two <code>UPSTASH_REDIS_REST_…</code> lines) into either box and both are filled in.</p>
+      <label>Your user ID
+        <input class="field" id="setupUser" placeholder="e.g. andy" maxlength="40" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </label>
+      <p class="hint">Use the same user ID on each of your devices to see your private lists there.</p>
+    </div>
     <p class="error" id="setupError" hidden></p>
     <button class="btn" id="setupBtn">Connect</button>
   </form>
@@ -460,7 +486,7 @@ body[data-view="setup"] .app { display: none; }
 
     <div id="noList" class="empty" hidden>
       <strong>Pick a list, or create one</strong>
-      Lists are shared with everyone connected to the same Upstash database, except private lists (marked with a lock), which only their creator sees.
+      <span id="noListText">Lists are shared with everyone connected to the same Upstash database, except private lists (marked with a lock), which only their creator sees.</span>
     </div>
 
     <div id="open" hidden>
@@ -513,19 +539,22 @@ body[data-view="setup"] .app { display: none; }
       </form>
 
       <form class="card" id="credForm" autocomplete="off">
-        <h3>Upstash connection</h3>
-        <p>Change these to point this device at a different database or to replace a token.</p>
+        <h3 id="credTitle">Upstash connection</h3>
+        <p id="credIntro">Change these to point this device at a different database or to replace a token.</p>
         <label>REST URL
           <input class="field" id="credUrl" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false">
         </label>
         <label>REST token
           <input class="field" id="credToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false">
         </label>
+        <label class="local-only">Your user ID
+          <input class="field" id="credUser" placeholder="e.g. andy" maxlength="40" autocapitalize="off" autocorrect="off" spellcheck="false">
+        </label>
         <p class="error" id="credError" hidden></p>
         <button class="btn" id="credBtn">Save and reconnect</button>
       </form>
 
-      <div class="card">
+      <div class="card" id="syncCard">
         <h3>Sync</h3>
         <p id="syncInfo"></p>
         <button type="button" class="btn quiet" id="syncNow">Sync now</button>
@@ -533,7 +562,7 @@ body[data-view="setup"] .app { display: none; }
 
       <div class="card">
         <h3>This device</h3>
-        <p>Disconnecting removes the saved credentials and the offline copy of your lists from this device. The lists themselves stay in Upstash, and your user ID is kept.</p>
+        <p id="deviceText">Disconnecting removes the saved credentials and the offline copy of your lists from this device. The lists themselves stay in Upstash, and your user ID is kept.</p>
         <button type="button" class="btn quiet danger" id="disconnect">Disconnect this device</button>
       </div>
     </section>
@@ -585,6 +614,8 @@ body[data-view="setup"] .app { display: none; }
      tl:last         -> last opened list id
      tl:theme        -> colour theme for this device
      tl:user         -> user ID on this device (lowercase); decides which private lists show
+     tl:mode         -> "local" = private, this-device-only mode: no Upstash, tl:cache
+                        is the only copy of the lists, nothing syncs. Absent = shared.
 
    Sync cycle (on load, after every change, every POLL_MS while visible):
      1. HGETALL the hash
@@ -592,7 +623,8 @@ body[data-view="setup"] .app { display: none; }
      3. HSET whatever is still newer locally; HDEL expired tombstones
    ===================================================================== */
 const REMOTE_KEY = 'tl:data';
-const LS = { creds: 'tl:creds', cache: 'tl:cache', dirty: 'tl:dirty', last: 'tl:last', theme: 'tl:theme', user: 'tl:user' };
+const LS = { creds: 'tl:creds', cache: 'tl:cache', dirty: 'tl:dirty', last: 'tl:last', theme: 'tl:theme', user: 'tl:user', mode: 'tl:mode' };
+const LOCAL_USER = 'me';     // owner recorded on lists made in local mode before any user ID
 const POLL_MS = 5000;        // how often to check for other people's changes
 const RETRY_MS = 15000;      // how often to retry while offline
 const TOMBSTONE_DAYS = 30;
@@ -619,6 +651,7 @@ const Local = {
 
 /* ---------- state ---------- */
 let creds = null;            // { url, token }
+let localMode = false;       // true = lists live only in this browser (no Upstash)
 let user = null;             // user ID on this device, lowercase
 let newPrivate = false;      // state of the private toggle beside "New list"
 const docs = new Map();      // field -> document (lists and items)
@@ -626,7 +659,7 @@ const dirty = new Set();     // fields changed locally and not yet pushed
 let currentId = null;
 let editingId = null;
 let doneOpen = true;
-let syncState = 'idle';      // idle | ok | offline | auth | error
+let syncState = 'idle';      // idle | ok | offline | auth | error | local
 let syncMessage = '';
 let lastSync = 0;
 let everSynced = false;
@@ -678,6 +711,7 @@ function put(field, doc) {
   dirty.add(field);
 }
 function persist() {
+  if (localMode) dirty.clear(); // nothing to push: this browser holds the only copy
   Local.write(LS.cache, Object.fromEntries(docs));
   Local.write(LS.dirty, [...dirty]);
 }
@@ -810,13 +844,14 @@ function setSync(state, message) {
   const el = $('syncState');
   el.dataset.state = state;
   $('syncText').textContent =
+    state === 'local' ? 'Saved on this device' :
     state === 'ok' ? 'Synced' :
     state === 'offline' ? (waiting ? `Offline · ${waiting} to sync` : 'Offline') :
     state === 'auth' ? 'Not connected' :
     state === 'error' ? 'Sync problem' : 'Connecting…';
 
   const banner = $('banner');
-  banner.hidden = state === 'ok' || state === 'idle';
+  banner.hidden = state === 'ok' || state === 'idle' || state === 'local';
   banner.dataset.state = state;
   $('bannerAction').hidden = state === 'offline';
   $('bannerText').textContent =
@@ -866,8 +901,20 @@ async function connect(urlEl, tokenEl, errorEl, btn, userEl) {
   btn.disabled = true; btn.textContent = 'Connecting…';
   try {
     await fetchRemote(next); // proves the URL and token work
-    const sameDb = creds && creds.url === next.url;
-    if (!sameDb) clearLocalData();
+    if (localMode) {
+      // Moving from this-device-only to Upstash: keep every list and push it all.
+      // Lists become private to the new user ID, so nothing appears to other
+      // people until its owner unlocks it.
+      docs.forEach((d, f) => {
+        if (f.startsWith('list:')) { d.owner = nextUser; d.private = true; put(f, d); }
+        else dirty.add(f);
+      });
+      setLocalMode(false); // before persist(), which would otherwise clear `dirty`
+      persist();
+    } else {
+      const sameDb = creds && creds.url === next.url;
+      if (!sameDb) clearLocalData();
+    }
     creds = next;
     Local.write(LS.creds, creds);
     setUser(nextUser);
@@ -894,7 +941,51 @@ function showSetup() {
   $('setupForm').hidden = false; $('userForm').hidden = true;
   $('setupUrl').value = ''; $('setupToken').value = '';
   $('setupUser').value = user || '';
+  $('setupError').hidden = true;
+  setSetupLocal(false);
   if (finePointer()) $('setupUrl').focus();
+}
+/* The "Private, this device only" switch on the setup screen. */
+function setSetupLocal(on) {
+  $('setupLocal').setAttribute('aria-checked', String(on));
+  $('setupShared').hidden = on;
+  $('setupBtn').textContent = on ? 'Start' : 'Connect';
+  $('setupError').hidden = true;
+}
+function startLocal() {
+  creds = null;
+  Local.remove(LS.creds);
+  clearLocalData();
+  setLocalMode(true);
+  boot();
+}
+/* Switch the whole app between shared (Upstash) and local (this browser only). */
+function setLocalMode(on) {
+  localMode = on;
+  document.body.dataset.mode = on ? 'local' : 'shared';
+  if (on) Local.write(LS.mode, 'local'); else Local.remove(LS.mode);
+  $('noListText').textContent = on
+    ? 'Your lists are kept in this browser only. To share them or use them on other devices, connect to Upstash in Settings.'
+    : 'Lists are shared with everyone connected to the same Upstash database, except private lists (marked with a lock), which only their creator sees.';
+  $('credTitle').textContent = on ? 'Share or sync with Upstash' : 'Upstash connection';
+  $('credIntro').textContent = on
+    ? 'Your lists are stored only in this browser. Connect an Upstash Redis database to use them on other devices or share them. Your lists are uploaded as private to the user ID you enter; unlock any you want others to see.'
+    : 'Change these to point this device at a different database or to replace a token.';
+  $('credBtn').textContent = on ? 'Connect and upload my lists' : 'Save and reconnect';
+  $('deviceText').textContent = on
+    ? 'Your lists exist only in this browser. Clearing this site’s data in your browser settings deletes them too. Deleting here removes every list and returns to the setup screen.'
+    : 'Disconnecting removes the saved credentials and the offline copy of your lists from this device. The lists themselves stay in Upstash, and your user ID is kept.';
+  $('disconnect').textContent = on ? 'Delete all lists from this device' : 'Disconnect this device';
+}
+/* Local mode has no sync cycle, so expire old tombstones here instead. */
+function purgeLocal() {
+  const cutoff = now() - TOMBSTONE_DAYS * 864e5;
+  const purge = new Set();
+  docs.forEach((d, f) => { if (d.status === 'deleted' && (d.updated || 0) < cutoff) purge.add(f); });
+  docs.forEach((d, f) => {
+    if ((f.startsWith('item:') || f.startsWith('cat:') || f.startsWith('order:')) && (!docs.has(listField(d.list)) || purge.has(listField(d.list)))) purge.add(f);
+  });
+  purge.forEach(f => docs.delete(f));
 }
 /* Connected, but this device has no user ID yet (e.g. it was set up before
    user IDs existed): ask for one before showing any lists. */
@@ -916,16 +1007,18 @@ function renderWhoami() {
   $('whoami').innerHTML = user ? `Signed in as <strong>${esc(user)}</strong>` : '';
 }
 function boot() {
+  if (localMode && !user) user = LOCAL_USER; // one person, so any owner works; not saved
   if (!user) { showUserSetup(); return; }
   $('setup').hidden = true;
   docs.clear(); dirty.clear();
   Object.entries(Local.read(LS.cache, {}) || {}).forEach(([f, d]) => docs.set(f, d));
   (Local.read(LS.dirty, []) || []).forEach(f => { if (docs.has(f)) dirty.add(f); });
-  setSync('idle');
+  if (localMode) { purgeLocal(); everSynced = true; persist(); setSync('local'); }
+  else setSync('idle');
   const last = Local.read(LS.last, null);
   openList(last && docs.has(listField(last)) ? last : null);
   if (!currentId && finePointer()) $('newListName').focus();
-  sync();
+  if (!localMode) sync();
 }
 
 /* ---------- types ---------- */
@@ -1627,6 +1720,7 @@ function openSettings() {
   $('credUrl').value = creds ? creds.url : '';
   $('credToken').value = creds ? creds.token : '';
   $('credError').hidden = true;
+  $('credUser').value = localMode ? (normalizeUser(Local.read(LS.user, '')) || '') : '';
   $('userSettingsInput').value = user || '';
   $('userSettingsError').hidden = true;
   renderThemes();
@@ -1636,7 +1730,16 @@ function openSettings() {
 $('openSettings').addEventListener('click', openSettings);
 $('bannerAction').addEventListener('click', openSettings);
 $('syncNow').addEventListener('click', () => { sync(); });
-$('setupForm').addEventListener('submit', e => { e.preventDefault(); connect($('setupUrl'), $('setupToken'), $('setupError'), $('setupBtn'), $('setupUser')); });
+$('setupForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if ($('setupLocal').getAttribute('aria-checked') === 'true') startLocal();
+  else connect($('setupUrl'), $('setupToken'), $('setupError'), $('setupBtn'), $('setupUser'));
+});
+$('setupLocal').addEventListener('click', () => {
+  const on = $('setupLocal').getAttribute('aria-checked') !== 'true';
+  setSetupLocal(on);
+  if (!on && finePointer()) $('setupUrl').focus();
+});
 $('userForm').addEventListener('submit', e => {
   e.preventDefault();
   const next = normalizeUser($('userInput').value);
@@ -1661,9 +1764,19 @@ $('credForm').addEventListener('submit', e => {
   const url = normalizeUrl($('credUrl').value);
   if (creds && url && url !== creds.url && dirty.size &&
       !confirm(`${dirty.size} unsynced change(s) on this device will be lost if you switch databases. Continue?`)) return;
-  connect($('credUrl'), $('credToken'), $('credError'), $('credBtn'));
+  connect($('credUrl'), $('credToken'), $('credError'), $('credBtn'), localMode ? $('credUser') : null);
 });
 $('disconnect').addEventListener('click', () => {
+  if (localMode) {
+    const n = activeLists().length;
+    if (n && !confirm(`Delete ${n === 1 ? 'your 1 list' : `all ${n} lists`} from this device? They aren’t stored anywhere else, so this can’t be undone.`)) return;
+    clearLocalData();
+    setLocalMode(false);
+    user = normalizeUser(Local.read(LS.user, '')) || null; // drop the stand-in owner
+    renderWhoami();
+    showSetup();
+    return;
+  }
   if (dirty.size && !confirm(`${dirty.size} unsynced change(s) on this device will be lost. Disconnect anyway?`)) return;
   creds = null;
   Local.remove(LS.creds);
@@ -1683,7 +1796,11 @@ window.addEventListener('online', () => sync());
 user = normalizeUser(Local.read(LS.user, '')) || null;
 renderWhoami(); renderNewPrivate();
 creds = Local.read(LS.creds, null);
-if (creds && creds.url && creds.token) boot(); else { creds = null; showSetup(); }
+if (Local.read(LS.mode, null) === 'local') { creds = null; setLocalMode(true); boot(); }
+else {
+  setLocalMode(false);
+  if (creds && creds.url && creds.token) boot(); else { creds = null; showSetup(); }
+}
 })();
 </script>
 </body>
