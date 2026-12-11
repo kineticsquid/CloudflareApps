@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔢</text></svg>">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Aid: Help</title>
+    <style>
+        :root {
+            --text-color: #1e1e2a;
+            --muted: #4a4a5c;
+            --accent: #2c0077;
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 20px 12px 40px;
+            line-height: 1.55;
+        }
+        /* Gradient on a fixed layer so it fills the screen however long the page is */
+        body::before {
+            content: ""; position: fixed; inset: 0; z-index: -1;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+
+        header { max-width: 680px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+        h1 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .back {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 9px 16px; border-radius: 50px;
+            background: #2c0077; color: white; text-decoration: none;
+            font-weight: 700; font-size: 0.9rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            white-space: nowrap;
+        }
+        .back:active { transform: scale(0.96); }
+
+        main {
+            max-width: 680px; margin: 0 auto;
+            background: var(--glass-bg);
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 12px;
+            border: var(--glass-border);
+            padding: 22px 24px;
+        }
+
+        section + section { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(0,0,0,0.1); }
+
+        h2 { font-size: 1.15rem; color: var(--accent); margin-bottom: 8px; }
+
+        p { margin-bottom: 10px; }
+        p:last-child { margin-bottom: 0; }
+
+        ol, ul { padding-left: 1.3rem; margin-bottom: 10px; }
+        li { margin-bottom: 6px; }
+        li:last-child { margin-bottom: 0; }
+
+        .pill {
+            display: inline-block; padding: 1px 10px; border-radius: 50px;
+            font-size: 0.8rem; font-weight: 700; color: white; white-space: nowrap;
+            vertical-align: 1px;
+        }
+        .pill-import { background: #0984e3; }
+        .pill-solve { background: #2c0077; }
+        .pill-reveal { background-image: linear-gradient(to right, #e17055 0%, #d63031 100%); }
+        .pill-clear { background: #fff; color: #d63031; border: 1px solid #f0c4c4; }
+
+        dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; }
+        dt { font-weight: 700; }
+        dd { color: var(--muted); }
+        @media (max-width: 520px) {
+            dl { grid-template-columns: 1fr; gap: 2px; }
+            dd { margin-bottom: 8px; }
+        }
+
+        kbd {
+            font-family: inherit; font-size: 0.85em; padding: 1px 6px;
+            border: 1px solid #b2bec3; border-bottom-width: 2px; border-radius: 4px; background: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sudoku Aid: Help</h1>
+        <a class="back" href="./">← Back to puzzle</a>
+    </header>
+
+    <main>
+        <section>
+            <h2>What it does</h2>
+            <p>Sudoku Aid helps when you’re stuck on a puzzle without spoiling the whole thing. Enter the puzzle, press <span class="pill pill-solve">SOLVE</span>, and every empty square gets its answer, but blurred. You then uncover or check only the squares you need help with.</p>
+        </section>
+
+        <section>
+            <h2>Quick start</h2>
+            <ol>
+                <li>Enter the puzzle’s given numbers: type them into the grid, or import a picture of the puzzle.</li>
+                <li>Check the grid matches your puzzle, especially after an import.</li>
+                <li>Press <span class="pill pill-solve">SOLVE</span>. The empty squares fill in with blurred answers.</li>
+                <li>Click a blurred square to reveal it, or to check a number you think goes there.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>Entering a puzzle by hand</h2>
+            <p>Click or tap a square and type a digit from 1 to 9. Anything else is ignored. To remove a number, select the square and delete it. Leave unknown squares empty.</p>
+        </section>
+
+        <section>
+            <h2>Importing a picture</h2>
+            <p>Press <span class="pill pill-import">Import Image</span>, then either paste an image (<kbd>Ctrl</kbd>+<kbd>V</kbd>, or <kbd>⌘</kbd>+<kbd>V</kbd> on a Mac) or choose a file. You can also paste a copied image straight onto the page without opening the window first.</p>
+            <p>The app reads each square of the picture and fills in the numbers it’s confident about. For the best results:</p>
+            <ul>
+                <li><strong>Crop to the grid.</strong> The picture should show just the 9×9 grid, edge to edge, with no margin, title or clues around it. The app splits the picture into 81 equal squares, so anything outside the grid throws it off.</li>
+                <li><strong>Keep it straight and flat.</strong> A screenshot works best. If you use a photo, take it straight on, not at an angle, in good light.</li>
+                <li><strong>Dark digits on a light background</strong> read most reliably.</li>
+            </ul>
+            <p>Reading the picture takes a few seconds. Importing clears the grid first, and when it’s done you’ll see “Import complete. Please verify.” Look over the grid and fix any missed or wrong numbers before solving.</p>
+            <p>The picture is read in your browser. It isn’t uploaded anywhere.</p>
+        </section>
+
+        <section>
+            <h2>Getting help with the answers</h2>
+            <p>After solving, click any blurred square to open the Cell Helper:</p>
+            <dl>
+                <dt>Reveal Answer</dt>
+                <dd>Shows the number for that square.</dd>
+                <dt>Check value</dt>
+                <dd>Type the number you think belongs there and press Check. If you’re right, the square is revealed; if not, you can try again.</dd>
+            </dl>
+            <p style="margin-top:10px">Revealed answers appear in dark purple so you can tell them apart from the puzzle’s own numbers.</p>
+        </section>
+
+        <section>
+            <h2>The buttons</h2>
+            <dl>
+                <dt><span class="pill pill-import">Import Image</span></dt>
+                <dd>Read a puzzle from a picture.</dd>
+                <dt><span class="pill pill-solve">SOLVE</span></dt>
+                <dd>Work out every empty square and fill it with a blurred answer. Press it again after changing the puzzle; earlier answers are cleared first.</dd>
+                <dt><span class="pill pill-reveal">REVEAL ALL</span></dt>
+                <dd>Uncover every blurred answer at once.</dd>
+                <dt><span class="pill pill-clear">CLEAR</span></dt>
+                <dd>Empty the whole grid to start a new puzzle.</dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Messages you might see</h2>
+            <dl>
+                <dt>Invalid Board Configuration</dt>
+                <dd>The same number appears twice in a row, column or 3×3 box. Usually a typo or a misread digit from an import: find the duplicate and fix it.</dd>
+                <dt>No solution exists</dt>
+                <dd>The numbers don’t break any rule directly, but no way of filling the grid works. Check the grid against your puzzle for a wrong number.</dd>
+                <dt>OCR Error</dt>
+                <dd>The picture couldn’t be read. Try a clearer, tightly cropped image, or enter the numbers by hand.</dd>
+            </dl>
+        </section>
+    </main>
+
+</body>
+</html>
